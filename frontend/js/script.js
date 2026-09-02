@@ -11,11 +11,20 @@
 // opened directly or served by Live Server on a different port.
 const API_BASE = (() => {
   const { protocol, hostname, port } = window.location;
-  // If frontend is served by the backend itself, port will already be 5000.
-  if (port === '5000') return '/api';
-  return `${protocol}//${hostname}:5000/api`;
-})();
 
+  // Frontend served by Express in production or locally on port 5000
+  if (!port || port === '5000') {
+    return '/api';
+  }
+
+  // Frontend running separately with VS Code Live Server
+  if (hostname === 'localhost' || hostname === '127.0.0.1') {
+    return `${protocol}//${hostname}:5000/api`;
+  }
+
+  // Production fallback
+  return '/api';
+})();
 // ---------- HTML Escaping ----------
 // Any value that originated from user input (names, emails, notes, plan
 // titles, etc.) must be escaped before being inserted via innerHTML, or a
