@@ -1,0 +1,100 @@
+/* =========================================================
+   IRON PULSE — Responsive Breakpoints
+   Mobile-first overrides layered on top of style.css & dashboard.css
+   ========================================================= */
+
+/* ---------- Tablets (<= 1024px) ---------- */
+@media (max-width: 1024px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-visual { max-width: 460px; margin: 0 auto; }
+  .hero-copy p { max-width: 100%; }
+
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .plans-grid { grid-template-columns: repeat(2, 1fr); }
+  .trainers-grid { grid-template-columns: repeat(2, 1fr); }
+  .testimonial-track { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  .contact-grid { grid-template-columns: 1fr; }
+
+  .dash-grid-2 { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .sidebar { position: fixed; left: -280px; top: 0; box-shadow: 0 0 40px rgba(0,0,0,0.5); }
+  .sidebar.open { left: 0; }
+  .sidebar-toggle { display: flex; }
+  .dash-main { padding: 90px 24px 50px; }
+}
+
+/* ---------- Small tablets / large phones (<= 768px) ---------- */
+@media (max-width: 768px) {
+  .container { padding: 0 20px; }
+
+  .nav-links { display: none; }
+  .nav-toggle { display: flex; }
+
+  .nav-links.mobile-open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 78%;
+    max-width: 320px;
+    background: var(--bg-surface);
+    padding: 100px 32px 40px;
+    gap: 26px;
+    border-left: 1px solid var(--border-glass);
+  }
+
+  .nav-actions .btn-outline { display: none; }
+
+  section { padding: 80px 0; }
+
+  .hero { padding-top: 120px; min-height: auto; }
+  .hero-stats { gap: 24px; flex-wrap: wrap; }
+  .hero-stat .num { font-size: 1.9rem; }
+
+  .features-grid,
+  .services-grid,
+  .plans-grid,
+  .trainers-grid,
+  .testimonial-track,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .plan-card.featured { transform: none; }
+  .plan-card.featured:hover { transform: translateY(-6px); }
+
+  .form-row { grid-template-columns: 1fr; }
+
+  .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .dash-topbar { flex-direction: column; align-items: flex-start; }
+
+  .panel { padding: 20px; }
+  .modal-box { padding: 22px; }
+}
+
+/* ---------- Phones (<= 480px) ---------- */
+@media (max-width: 480px) {
+  h1 { font-size: 2.4rem; }
+  h2 { font-size: 1.7rem; }
+
+  .btn { padding: 12px 22px; font-size: 0.88rem; }
+
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .btn { width: 100%; }
+
+  .stats-grid { grid-template-columns: 1fr; }
+
+  .auth-card { padding: 30px 22px !important; }
+
+  table { font-size: 0.8rem; }
+  thead th, tbody td { padding: 10px 8px; }
+
+  .toolbar { flex-direction: column; align-items: stretch; }
+}

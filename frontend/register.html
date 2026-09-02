@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Join Iron Pulse — Create Account</title>
+<meta name="description" content="Join Iron Pulse Gym. Get instant access to custom workout splits, nutrition plans, and progress tracking tools." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+<style>
+  .auth-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    position: relative;
+    overflow-x: hidden;
+    background: var(--bg-void);
+  }
+
+  .auth-brand-side {
+    position: relative;
+    padding: 60px 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: radial-gradient(circle at 20% 30%, rgba(200, 255, 61, 0.08) 0%, transparent 60%),
+                radial-gradient(circle at 80% 80%, rgba(77, 216, 255, 0.05) 0%, transparent 50%),
+                var(--bg-surface);
+    border-right: 1px solid var(--border-glass);
+    overflow: hidden;
+  }
+
+  .auth-brand-side::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 36px 36px;
+    pointer-events: none;
+  }
+
+  .brand-header .logo {
+    font-size: 1.8rem;
+    color: var(--text-primary);
+  }
+
+  .brand-hero {
+    margin: auto 0;
+    max-width: 520px;
+    z-index: 2;
+  }
+
+  .brand-hero .eyebrow {
+    font-size: 0.82rem;
+    letter-spacing: 3px;
+    color: var(--volt);
+    margin-bottom: 16px;
+  }
+
+  .brand-hero h1 {
+    font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+    line-height: 0.95;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  .perks-list {
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .perk-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+  }
+
+  .perk-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(200, 255, 61, 0.12);
+    color: var(--volt);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    border: 1px solid rgba(200, 255, 61, 0.25);
+  }
+
+  /* Right Form */
+  .auth-form-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 40px 40px;
+    position: relative;
+    background: radial-gradient(circle at 50% 10%, rgba(200, 255, 61, 0.05) 0%, transparent 60%),
+                var(--bg-void);
+  }
+
+  .auth-card-inner {
+    width: 100%;
+    max-width: 480px;
+    padding: 40px 36px;
+  }
+
+  .auth-card-head {
+    margin-bottom: 26px;
+  }
+
+  .auth-card-head h2 {
+    font-size: 2.2rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .auth-card-head p {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+  }
+
+  .password-field {
+    position: relative;
+  }
+
+  .password-toggle {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    padding: 6px;
+    transition: var(--transition);
+  }
+
+  .password-toggle:hover {
+    color: var(--volt);
+  }
+
+  .strength-meter {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .strength-bar {
+    height: 4px;
+    flex: 1;
+    border-radius: 4px;
+    background: var(--bg-elevated);
+    transition: var(--transition);
+  }
+
+  .terms-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 22px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+
+  .terms-box input {
+    margin-top: 3px;
+    accent-color: var(--volt);
+    cursor: pointer;
+  }
+
+  .auth-footer {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .auth-footer a {
+    color: var(--volt);
+    font-weight: 600;
+  }
+
+  .back-link {
+    position: absolute;
+    top: 24px;
+    left: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    transition: var(--transition);
+  }
+
+  .back-link:hover {
+    color: var(--volt);
+    transform: translateX(-3px);
+  }
+
+  @media (max-width: 992px) {
+    .auth-page {
+      grid-template-columns: 1fr;
+    }
+    .auth-brand-side {
+      display: none;
+    }
+    .auth-form-side {
+      padding: 70px 20px 40px;
+    }
+    .back-link {
+      top: 20px;
+      left: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="preloader" id="preloader">
+  <div class="preloader-mark"><i class="fa-solid fa-bolt"></i></div>
+  <div class="preloader-bar"><span id="preloaderFill"></span></div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<div class="auth-page">
+  <!-- LEFT: BRAND VALUE PROPOSITION -->
+  <div class="auth-brand-side">
+    <div class="brand-header">
+      <a href="index.html" class="logo"><i class="fa-solid fa-bolt"></i> IRON PULSE</a>
+    </div>
+
+    <div class="brand-hero">
+      <div class="eyebrow">Start Your Journey Today</div>
+      <h1>JOIN THE ELITE FITNESS NETWORK</h1>
+      <p>Transform your training with intelligent biometrics tracking, custom coach-assigned programs, and seamless membership management.</p>
+
+      <div class="perks-list">
+        <div class="perk-item">
+          <div class="perk-icon"><i class="fa-solid fa-dumbbell"></i></div>
+          <div><strong>Custom Workout Routines</strong> — Assigned by certified coaches</div>
+        </div>
+        <div class="perk-item">
+          <div class="perk-icon"><i class="fa-solid fa-apple-whole"></i></div>
+          <div><strong>Calorie & Macro Targets</strong> — Tailored to cut, bulk, or maintain</div>
+        </div>
+        <div class="perk-item">
+          <div class="perk-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <div><strong>Live Progress Charts</strong> — Track weight and body measurements</div>
+        </div>
+        <div class="perk-item">
+          <div class="perk-icon"><i class="fa-solid fa-fingerprint"></i></div>
+          <div><strong>Digital Check-ins</strong> — Daily attendance and active streak logging</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:0.8rem;color:var(--text-muted);">
+      © 2026 Iron Pulse Systems. Precision training and athletic development.
+    </div>
+  </div>
+
+  <!-- RIGHT: REGISTER FORM -->
+  <div class="auth-form-side">
+    <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+
+    <div class="auth-card-inner glass-card">
+      <div class="auth-card-head">
+        <h2>Create Account</h2>
+        <p>Enter your information to set up your member portal.</p>
+      </div>
+
+      <form id="registerForm" novalidate>
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" class="form-control" placeholder="e.g. Marcus Vance" required />
+          <span class="form-error" id="nameError">Full name must be at least 2 characters.</span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" class="form-control" placeholder="name@example.com" required />
+            <span class="form-error" id="emailError">Please enter a valid email address.</span>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" class="form-control" placeholder="+91 98765 43210" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="age">Age</label>
+            <input type="number" id="age" class="form-control" placeholder="25" min="10" max="100" />
+          </div>
+          <div class="form-group">
+            <label for="gender">Gender</label>
+            <select id="gender" class="form-control">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-field">
+            <input type="password" id="password" class="form-control" placeholder="At least 6 characters" required autocomplete="new-password" />
+            <button type="button" class="password-toggle" id="togglePassword" aria-label="Toggle password visibility"><i class="fa-solid fa-eye"></i></button>
+          </div>
+          <div class="strength-meter">
+            <div class="strength-bar" id="bar1"></div>
+            <div class="strength-bar" id="bar2"></div>
+            <div class="strength-bar" id="bar3"></div>
+            <div class="strength-bar" id="bar4"></div>
+          </div>
+          <span class="form-error" id="passwordError">Password must be at least 6 characters.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" class="form-control" placeholder="Re-enter your password" required autocomplete="new-password" />
+          <span class="form-error" id="confirmError">Passwords do not match.</span>
+        </div>
+
+        <div class="terms-box">
+          <input type="checkbox" id="terms" required />
+          <label for="terms">I agree to the Iron Pulse Membership Terms, Privacy Policy, and Gym Rules.</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="registerBtn">
+          <span id="registerBtnText"><i class="fa-solid fa-user-plus"></i> Create Member Account</span>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a href="login.html">Log In Instead</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+<script src="js/register.js"></script>
+</body>
+</html>

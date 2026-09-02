@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In — Iron Pulse Gym Platform</title>
+  <meta name="description"
+    content="Access your Iron Pulse gym portal, workout splits, diet programs, and real-time performance analytics." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <style>
+    .auth-page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      position: relative;
+      overflow-x: hidden;
+      background: var(--bg-void);
+    }
+
+    .auth-brand-side {
+      position: relative;
+      padding: 60px 70px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(circle at 20% 30%, rgba(200, 255, 61, 0.08) 0%, transparent 60%),
+        radial-gradient(circle at 80% 80%, rgba(77, 216, 255, 0.05) 0%, transparent 50%),
+        var(--bg-surface);
+      border-right: 1px solid var(--border-glass);
+      overflow: hidden;
+    }
+
+    .auth-brand-side::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+    }
+
+    .brand-header .logo {
+      font-size: 1.8rem;
+      color: var(--text-primary);
+    }
+
+    .brand-hero {
+      margin: auto 0;
+      max-width: 520px;
+      z-index: 2;
+    }
+
+    .brand-hero .eyebrow {
+      font-size: 0.82rem;
+      letter-spacing: 3px;
+      color: var(--volt);
+      margin-bottom: 16px;
+    }
+
+    .brand-hero h1 {
+      font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+      line-height: 0.95;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-hero p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    .brand-stats-row {
+      display: flex;
+      gap: 28px;
+      margin-bottom: 36px;
+    }
+
+    .brand-stat-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-glass);
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      min-width: 130px;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand-stat-box .num {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--volt);
+      line-height: 1;
+      display: block;
+    }
+
+    .brand-stat-box .lbl {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+
+
+    .demo-access-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--volt);
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .demo-pills-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .demo-pill {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-glass);
+      color: var(--text-primary);
+      padding: 8px 14px;
+      border-radius: 100px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .demo-pill:hover {
+      background: var(--volt);
+      color: #08090b;
+      border-color: var(--volt);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(200, 255, 61, 0.25);
+    }
+
+    /* Form Side */
+    .auth-form-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 50px 40px;
+      position: relative;
+      background: radial-gradient(circle at 50% 10%, rgba(200, 255, 61, 0.05) 0%, transparent 60%),
+        var(--bg-void);
+    }
+
+    .auth-card-inner {
+      width: 100%;
+      max-width: 440px;
+      padding: 44px 38px;
+    }
+
+    .auth-card-head {
+      margin-bottom: 30px;
+    }
+
+    .auth-card-head h2 {
+      font-size: 2.2rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .auth-card-head p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .password-field {
+      position: relative;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      padding: 6px;
+      transition: var(--transition);
+    }
+
+    .password-toggle:hover {
+      color: var(--volt);
+    }
+
+    .auth-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      font-size: 0.86rem;
+    }
+
+    .remember-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .remember-box input {
+      accent-color: var(--volt);
+      cursor: pointer;
+    }
+
+    .forgot-link {
+      color: var(--volt);
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .forgot-link:hover {
+      text-decoration: underline;
+    }
+
+    .auth-footer {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .auth-footer a {
+      color: var(--volt);
+      font-weight: 600;
+    }
+
+    .auth-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .back-link {
+      position: absolute;
+      top: 30px;
+      left: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .back-link:hover {
+      color: var(--volt);
+      transform: translateX(-3px);
+    }
+
+    @media (max-width: 992px) {
+      .auth-page {
+        grid-template-columns: 1fr;
+      }
+
+      .auth-brand-side {
+        display: none;
+      }
+
+      .auth-form-side {
+        padding: 80px 20px 40px;
+      }
+
+      .back-link {
+        top: 24px;
+        left: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="preloader" id="preloader">
+    <div class="preloader-mark"><i class="fa-solid fa-bolt"></i></div>
+    <div class="preloader-bar"><span id="preloaderFill"></span></div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <div class="auth-page">
+    <!-- LEFT: LUXURY BRAND PANEL -->
+    <div class="auth-brand-side">
+      <div class="brand-header">
+        <a href="index.html" class="logo"><i class="fa-solid fa-bolt"></i> IRON PULSE</a>
+      </div>
+
+      <div class="brand-hero">
+        <div class="eyebrow">Enterprise Gym Management</div>
+        <h1>UNLEASH YOUR HIGHEST POTENTIAL</h1>
+        <p>Seamlessly access your personalized training split, macro goals, attendance records, and body composition
+          analytics in one high-performance dashboard.</p>
+
+        <div class="brand-stats-row">
+          <div class="brand-stat-box">
+            <span class="num">4.8K+</span>
+            <span class="lbl">Active Members</span>
+          </div>
+          <div class="brand-stat-box">
+            <span class="num">99.4%</span>
+            <span class="lbl">Goal Attainment</span>
+          </div>
+          <div class="brand-stat-box">
+            <span class="num">24 / 7</span>
+            <span class="lbl">Facility Access</span>
+          </div>
+        </div>
+
+
+      </div>
+
+      <div style="font-size:0.8rem;color:var(--text-muted);">
+        © 2026 Iron Pulse Systems. Engineered for elite performance.
+      </div>
+    </div>
+
+    <!-- RIGHT: AUTHENTICATION FORM -->
+    <div class="auth-form-side">
+      <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+
+      <div class="auth-card-inner glass-card">
+        <div class="auth-card-head">
+          <h2>Welcome Back</h2>
+          <p>Log in to access your Iron Pulse account and member tools.</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" class="form-control" placeholder="name@example.com" required
+              autocomplete="email" />
+            <span class="form-error" id="emailError">Please enter a valid email address.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-field">
+              <input type="password" id="password" class="form-control" placeholder="••••••••" required
+                autocomplete="current-password" />
+              <button type="button" class="password-toggle" id="togglePassword" aria-label="Show or hide password"><i
+                  class="fa-solid fa-eye"></i></button>
+            </div>
+            <span class="form-error" id="passwordError">Password is required.</span>
+          </div>
+
+          <div class="auth-meta-row">
+            <label class="remember-box">
+              <input type="checkbox" id="rememberMe" checked />
+              <span>Remember me</span>
+            </label>
+            <a href="#" id="forgotPasswordLink" class="forgot-link">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="loginBtn">
+            <span id="loginBtnText"><i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In to Account</span>
+          </button>
+        </form>
+
+
+
+        <div class="auth-footer">
+          Don't have an Iron Pulse account? <a href="register.html">Create an Account</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal-overlay" id="forgotModal">
+    <div class="modal-box glass-card" style="max-width:440px;">
+      <div class="modal-head">
+        <h3>Reset Your Password</h3>
+        <button class="modal-close" id="closeForgotModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p class="text-muted" style="font-size:0.88rem;margin-bottom:20px;line-height:1.5;">Enter the email associated
+        with your account, and we'll send verification instructions to reset your credentials.</p>
+      <div class="form-group">
+        <label for="resetEmail">Email Address</label>
+        <input type="email" id="resetEmail" class="form-control" placeholder="name@example.com" />
+      </div>
+      <div class="modal-actions" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;">
+        <button class="btn btn-outline btn-block" id="cancelForgot">Cancel</button>
+        <button class="btn btn-primary btn-block" id="sendResetLink">Send Link</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+  <script src="js/login.js"></script>
+</body>
+
+</html>

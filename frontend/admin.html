@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Executive Admin Console — Iron Pulse</title>
+<meta name="description" content="Central management console for Iron Pulse Gym administrators. Analytics, member directory, programs, and billing." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/dashboard.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="dash-body">
+
+<div class="toast-container" id="toastContainer"></div>
+
+<button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle navigation menu">
+  <i class="fa-solid fa-bars"></i>
+</button>
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar" id="sidebar">
+  <a href="index.html" class="logo"><i class="fa-solid fa-bolt"></i> IRON PULSE</a>
+
+  <nav class="sidebar-nav">
+    <a href="#overview" class="sidebar-link active" data-target="overview"><i class="fa-solid fa-chart-pie"></i> Executive Analytics</a>
+    <a href="#members" class="sidebar-link" data-target="members"><i class="fa-solid fa-users"></i> Member Directory</a>
+
+    <div class="sidebar-section-label">Studio Operations</div>
+    <a href="#memberships" class="sidebar-link" data-target="memberships"><i class="fa-solid fa-id-card"></i> Memberships</a>
+    <a href="#attendance" class="sidebar-link" data-target="attendance"><i class="fa-solid fa-calendar-check"></i> Attendance Logs</a>
+    <a href="#payments" class="sidebar-link" data-target="payments"><i class="fa-solid fa-receipt"></i> Payment Records</a>
+
+    <div class="sidebar-section-label">Training Architecture</div>
+    <a href="#workouts" class="sidebar-link" data-target="workouts"><i class="fa-solid fa-dumbbell"></i> Workout Programs</a>
+    <a href="#diets" class="sidebar-link" data-target="diets"><i class="fa-solid fa-apple-whole"></i> Nutrition Programs</a>
+
+    <div class="sidebar-section-label">Intelligence</div>
+    <a href="#reports" class="sidebar-link" data-target="reports"><i class="fa-solid fa-chart-line"></i> Deep Reports</a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="sidebar-avatar" id="sidebarAvatar" style="background:linear-gradient(135deg, var(--ice), var(--purple));">A</div>
+      <div>
+        <div class="sidebar-user-name" id="sidebarUserName">Loading...</div>
+        <div class="sidebar-user-role">Administrator</div>
+      </div>
+    </div>
+    <a href="#" class="sidebar-link" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</a>
+  </div>
+</aside>
+
+<!-- ================= MAIN CONSOLE ================= -->
+<main class="dash-main">
+
+  <div class="dash-topbar">
+    <div class="dash-title">
+      <h1 id="pageTitle">Executive Analytics</h1>
+      <p id="pageSubtitle">Real-time studio revenue, membership metrics, and facility telemetry.</p>
+    </div>
+    <div class="dash-actions">
+      <button class="btn btn-primary btn-sm" id="addMemberTopBtn">
+        <i class="fa-solid fa-user-plus"></i> Add New Member
+      </button>
+    </div>
+  </div>
+
+  <!-- 1. EXECUTIVE ANALYTICS DASHBOARD -->
+  <section class="dash-section" id="section-overview">
+    <div class="stats-grid">
+      <div class="stat-card glass-card">
+        <div class="stat-top">
+          <div class="stat-icon volt"><i class="fa-solid fa-users"></i></div>
+          <span class="stat-trend up" id="statNewMembersTag">Live</span>
+        </div>
+        <div class="stat-value" id="statTotalMembers">--</div>
+        <div class="stat-label">Total Registered Members</div>
+      </div>
+
+      <div class="stat-card glass-card">
+        <div class="stat-top">
+          <div class="stat-icon ice"><i class="fa-solid fa-id-card"></i></div>
+        </div>
+        <div class="stat-value" id="statActiveMemberships">--</div>
+        <div class="stat-label">Active Memberships</div>
+      </div>
+
+      <div class="stat-card glass-card">
+        <div class="stat-top">
+          <div class="stat-icon coral"><i class="fa-solid fa-calendar-check"></i></div>
+          <span class="stat-trend up" id="statAttendanceRate">--% rate</span>
+        </div>
+        <div class="stat-value" id="statTodayAttendance">--</div>
+        <div class="stat-label">Checked In Today</div>
+      </div>
+
+      <div class="stat-card glass-card">
+        <div class="stat-top">
+          <div class="stat-icon warn"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+        </div>
+        <div class="stat-value" id="statRevenue">--</div>
+        <div class="stat-label">Total Realized Revenue</div>
+      </div>
+    </div>
+
+    <div class="dash-grid-2">
+      <div class="panel glass-card">
+        <div class="panel-head">
+          <h3><i class="fa-solid fa-chart-line" style="color:var(--volt);"></i> 6-Month Revenue Trajectory</h3>
+        </div>
+        <div class="chart-wrap"><canvas id="revenueChart"></canvas></div>
+      </div>
+
+      <div class="panel glass-card">
+        <div class="panel-head">
+          <h3><i class="fa-solid fa-chart-pie" style="color:var(--ice);"></i> Plan Distribution</h3>
+        </div>
+        <div class="chart-wrap"><canvas id="planChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="dash-grid-equal">
+      <div class="panel glass-card">
+        <div class="panel-head">
+          <h3>Recently Registered Members</h3>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Member</th><th>Email</th><th>Joined</th><th>Status</th></tr></thead>
+            <tbody id="recentMembersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel glass-card">
+        <div class="panel-head">
+          <h3>Expiring Memberships (Next 7 Days)</h3>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Member</th><th>Plan</th><th>Expires</th><th>Action</th></tr></thead>
+            <tbody id="expiringMembersBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. MEMBER DIRECTORY -->
+  <section class="dash-section" id="section-members" style="display:none;">
+    <div class="panel glass-card">
+      <div class="panel-head">
+        <h3>Member Directory</h3>
+        <button class="btn btn-primary btn-sm" id="addMemberBtn"><i class="fa-solid fa-user-plus"></i> Add Member</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="memberSearch" placeholder="Search by name or email..." />
+        </div>
+        <select class="select-filter" id="memberRoleFilter">
+          <option value="">All Roles</option>
+          <option value="member">Member</option>
+          <option value="trainer">Trainer</option>
+          <option value="admin">Admin</option>
+        </select>
+        <select class="select-filter" id="memberStatusFilter">
+          <option value="">All Statuses</option>
+          <option value="true">Active Only</option>
+          <option value="false">Inactive Only</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Member</th><th>Email</th><th>Phone</th><th>Role</th><th>Trainer</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="membersTableBody"></tbody>
+        </table>
+      </div>
+      <div class="pagination" id="membersPagination"></div>
+    </div>
+  </section>
+
+  <!-- 3. MEMBERSHIP MANAGEMENT -->
+  <section class="dash-section" id="section-memberships" style="display:none;">
+    <div class="panel glass-card">
+      <div class="panel-head">
+        <h3>Membership Subscriptions</h3>
+        <button class="btn btn-primary btn-sm" id="addMembershipBtn"><i class="fa-solid fa-plus"></i> Issue New Plan</button>
+      </div>
+
+      <div class="toolbar">
+        <select class="select-filter" id="membershipStatusFilter">
+          <option value="">All Statuses</option>
+          <option value="active">Active</option>
+          <option value="pending">Pending</option>
+          <option value="expired">Expired</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Member</th><th>Plan Tier</th><th>Price</th><th>Duration</th><th>Start Date</th><th>Expiry Date</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="membershipsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ATTENDANCE LOGS -->
+  <section class="dash-section" id="section-attendance" style="display:none;">
+    <div class="panel glass-card">
+      <div class="panel-head">
+        <h3>Facility Check-in Stream</h3>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Member</th><th>Email</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="attendanceTableBody"></tbody>
+        </table>
+      </div>
+      <div class="pagination" id="attendancePagination"></div>
+    </div>
+  </section>
+
+  <!-- 5. PAYMENT RECORDS -->
+  <section class="dash-section" id="section-payments" style="display:none;">
+    <div class="panel glass-card">
+      <div class="panel-head">
+        <h3>Payment Transactions</h3>
+        <button class="btn btn-primary btn-sm" id="addPaymentBtn"><i class="fa-solid fa-plus"></i> Record Manual Payment</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Member</th><th>Amount</th><th>Method</th><th>Transaction ID</th><th>Payment Date</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="paymentsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. WORKOUT PROGRAMS -->
+  <section class="dash-section" id="section-workouts" style="display:none;">
+    <div class="panel glass-card">
+      <div class="panel-head">
+        <h3>Assigned Workout Routines</h3>
+        <button class="btn btn-primary btn-sm" id="addWorkoutBtn"><i class="fa-solid fa-plus"></i> Assign Workout Plan</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Member</th><th>Program Title</th><th>Goal</th><th>Schedule Days</th><th>Assigned Date</th><th>Actions</th></tr></thead>
+          <tbody id="workoutsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. NUTRITION PROGRAMS -->
+  <section class="dash-section" id="section-diets" style="display:none;">
+    <div class="panel glass-card">
+      <div class="panel-head">
+        <h3>Assigned Nutrition Plans</h3>
+        <button class="btn btn-primary btn-sm" id="addDietBtn"><i class="fa-solid fa-plus"></i> Assign Diet Plan</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Member</th><th>Program Title</th><th>Goal</th><th>Daily Target</th><th>Meals</th><th>Actions</th></tr></thead>
+          <tbody id="dietsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. DEEP REPORTS -->
+  <section class="dash-section" id="section-reports" style="display:none;">
+    <div class="dash-grid-equal">
+      <div class="panel glass-card">
+        <div class="panel-head">
+          <h3><i class="fa-solid fa-user-plus" style="color:var(--volt);"></i> 6-Month Member Growth</h3>
+        </div>
+        <div class="chart-wrap"><canvas id="reportGrowthChart"></canvas></div>
+      </div>
+      <div class="panel glass-card">
+        <div class="panel-head">
+          <h3><i class="fa-solid fa-calendar-check" style="color:var(--emerald);"></i> Monthly Attendance Volume</h3>
+        </div>
+        <div class="chart-wrap"><canvas id="reportAttendanceChart"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= MODALS ================= -->
+
+<!-- Member Add/Edit Modal -->
+<div class="modal-overlay" id="memberModal">
+  <div class="modal-box glass-card">
+    <div class="modal-head">
+      <h3 id="memberModalTitle">Add Member</h3>
+      <button class="modal-close" data-close-modal="memberModal"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="memberForm">
+      <input type="hidden" id="memberId" />
+      <div class="form-group">
+        <label for="memberName">Full Name</label>
+        <input type="text" id="memberName" class="form-control" required placeholder="John Doe" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="memberEmail">Email Address</label>
+          <input type="email" id="memberEmail" class="form-control" required placeholder="john@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="memberPhone">Phone</label>
+          <input type="tel" id="memberPhone" class="form-control" placeholder="+91 90000 00000" />
+        </div>
+      </div>
+      <div class="form-row" id="memberPasswordGroup">
+        <div class="form-group" style="grid-column: span 2;">
+          <label for="memberPassword">Password</label>
+          <input type="password" id="memberPassword" class="form-control" placeholder="Minimum 6 characters" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="memberRole">Account Role</label>
+          <select id="memberRole" class="form-control">
+            <option value="member">Member</option>
+            <option value="trainer">Trainer</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="memberTrainer">Assign Trainer</label>
+          <select id="memberTrainer" class="form-control">
+            <option value="">No Trainer Assigned</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline btn-block" data-close-modal="memberModal">Cancel</button>
+        <button type="submit" class="btn btn-primary btn-block">Save Member Account</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Membership Modal -->
+<div class="modal-overlay" id="membershipModal">
+  <div class="modal-box glass-card">
+    <div class="modal-head">
+      <h3>Issue Membership Plan</h3>
+      <button class="modal-close" data-close-modal="membershipModal"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="membershipForm">
+      <div class="form-group">
+        <label for="msMember">Select Member</label>
+        <select id="msMember" class="form-control" required></select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="msPlan">Plan Tier</label>
+          <select id="msPlan" class="form-control">
+            <option value="Basic">Basic (₹999/mo)</option>
+            <option value="Standard">Standard (₹1,999/mo)</option>
+            <option value="Premium" selected>Premium (₹2,999/mo)</option>
+            <option value="Elite">Elite (₹4,999/mo)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="msDuration">Duration</label>
+          <select id="msDuration" class="form-control">
+            <option value="1">1 Month</option>
+            <option value="3" selected>3 Months</option>
+            <option value="6">6 Months</option>
+            <option value="12">12 Months</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="msPrice">Total Price Override (₹)</label>
+        <input type="number" id="msPrice" class="form-control" value="8997" required />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline btn-block" data-close-modal="membershipModal">Cancel</button>
+        <button type="submit" class="btn btn-primary btn-block">Issue Membership</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Payment Modal -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal-box glass-card">
+    <div class="modal-head">
+      <h3>Record Payment</h3>
+      <button class="modal-close" data-close-modal="paymentModal"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="paymentForm">
+      <div class="form-group">
+        <label for="payMember">Member</label>
+        <select id="payMember" class="form-control" required></select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="payAmount">Amount (₹)</label>
+          <input type="number" id="payAmount" class="form-control" placeholder="2999" required />
+        </div>
+        <div class="form-group">
+          <label for="payMethod">Payment Method</label>
+          <select id="payMethod" class="form-control">
+            <option value="cash">Cash (Front Desk)</option>
+            <option value="card">Credit / Debit Card</option>
+            <option value="upi">UPI / Online</option>
+            <option value="netbanking">Net Banking</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline btn-block" data-close-modal="paymentModal">Cancel</button>
+        <button type="submit" class="btn btn-primary btn-block">Record Transaction</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Workout Modal -->
+<div class="modal-overlay" id="workoutModal">
+  <div class="modal-box glass-card" style="max-width:580px;">
+    <div class="modal-head">
+      <h3>Assign Workout Routine</h3>
+      <button class="modal-close" data-close-modal="workoutModal"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="workoutForm">
+      <div class="form-group">
+        <label for="wMember">Target Member</label>
+        <select id="wMember" class="form-control" required></select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="wTitle">Program Title</label>
+          <input type="text" id="wTitle" class="form-control" placeholder="Hypertrophy Split" required />
+        </div>
+        <div class="form-group">
+          <label for="wGoal">Training Goal</label>
+          <select id="wGoal" class="form-control">
+            <option value="muscle-gain">Muscle Gain / Hypertrophy</option>
+            <option value="weight-loss">Weight Loss / Conditioning</option>
+            <option value="endurance">Endurance & Stamina</option>
+            <option value="general-fitness">General Fitness</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="wDay">Day & Focus</label>
+          <input type="text" id="wDay" class="form-control" placeholder="Monday: Chest & Triceps" required />
+        </div>
+        <div class="form-group">
+          <label for="wExercises">Exercises (Comma separated)</label>
+          <input type="text" id="wExercises" class="form-control" placeholder="Bench Press, Incline Dumbbell Press, Dips" required />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline btn-block" data-close-modal="workoutModal">Cancel</button>
+        <button type="submit" class="btn btn-primary btn-block">Assign Routine</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Diet Modal -->
+<div class="modal-overlay" id="dietModal">
+  <div class="modal-box glass-card" style="max-width:580px;">
+    <div class="modal-head">
+      <h3>Assign Nutrition Plan</h3>
+      <button class="modal-close" data-close-modal="dietModal"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="dietForm">
+      <div class="form-group">
+        <label for="dMember">Target Member</label>
+        <select id="dMember" class="form-control" required></select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="dTitle">Plan Title</label>
+          <input type="text" id="dTitle" class="form-control" placeholder="Clean High-Protein Cut" required />
+        </div>
+        <div class="form-group">
+          <label for="dCalories">Daily Target Calories</label>
+          <input type="number" id="dCalories" class="form-control" placeholder="2400" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="dGoal">Nutrition Goal</label>
+        <select id="dGoal" class="form-control">
+          <option value="muscle-gain">Muscle Gain (+500 kcal)</option>
+          <option value="weight-loss">Weight Loss (-500 kcal)</option>
+          <option value="maintenance">Maintenance</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="dMealName">Meal Name</label>
+          <input type="text" id="dMealName" class="form-control" placeholder="Breakfast (8:00 AM)" required />
+        </div>
+        <div class="form-group">
+          <label for="dMealItems">Items (Comma separated)</label>
+          <input type="text" id="dMealItems" class="form-control" placeholder="4 Eggs, 1 Cup Oats, 1 Banana" required />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline btn-block" data-close-modal="dietModal">Cancel</button>
+        <button type="submit" class="btn btn-primary btn-block">Assign Nutrition Plan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

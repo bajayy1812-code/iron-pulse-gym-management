@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Member Portal — Iron Pulse</title>
+<meta name="description" content="Manage your fitness journey, log workout progress, calculate target macros, and manage memberships." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/dashboard.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="dash-body">
+
+<div class="toast-container" id="toastContainer"></div>
+
+<button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle navigation menu">
+  <i class="fa-solid fa-bars"></i>
+</button>
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar" id="sidebar">
+  <a href="index.html" class="logo"><i class="fa-solid fa-bolt"></i> IRON PULSE</a>
+
+  <nav class="sidebar-nav">
+    <a href="#overview" class="sidebar-link active" data-target="overview"><i class="fa-solid fa-gauge-high"></i> Overview</a>
+    <a href="#profile" class="sidebar-link" data-target="profile"><i class="fa-solid fa-user-gear"></i> My Profile</a>
+    <a href="#membership" class="sidebar-link" data-target="membership"><i class="fa-solid fa-id-card"></i> Membership</a>
+
+    <div class="sidebar-section-label">Performance & Health</div>
+    <a href="#fitness" class="sidebar-link" data-target="fitness"><i class="fa-solid fa-calculator"></i> TDEE & Macros</a>
+    <a href="#progress" class="sidebar-link" data-target="progress"><i class="fa-solid fa-chart-line"></i> Body Progress</a>
+    <a href="#workout" class="sidebar-link" data-target="workout"><i class="fa-solid fa-dumbbell"></i> Workout Routine</a>
+    <a href="#diet" class="sidebar-link" data-target="diet"><i class="fa-solid fa-apple-whole"></i> Nutrition Plan</a>
+
+    <div class="sidebar-section-label">Records</div>
+    <a href="#attendance" class="sidebar-link" data-target="attendance"><i class="fa-solid fa-calendar-check"></i> Attendance</a>
+    <a href="#payments" class="sidebar-link" data-target="payments"><i class="fa-solid fa-receipt"></i> Payment History</a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="sidebar-avatar" id="sidebarAvatar">M</div>
+      <div>
+        <div class="sidebar-user-name" id="sidebarUserName">Loading...</div>
+        <div class="sidebar-user-role">Member Portal</div>
+      </div>
+    </div>
+    <a href="#" class="sidebar-link" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</a>
+  </div>
+</aside>
+
+<!-- ================= MAIN ================= -->
+<main class="dash-main">
+
+  <div class="dash-topbar">
+    <div class="dash-title">
+      <h1 id="pageTitle">Overview</h1>
+      <p id="pageSubtitle">Your live athletic telemetry and training snapshot.</p>
+    </div>
+    <div class="dash-actions">
+      <button class="btn btn-primary btn-sm" id="checkInBtn">
+        <i class="fa-solid fa-fingerprint"></i> Check In Today
+      </button>
+    </div>
+  </div>
+
+  <!-- 1. OVERVIEW SECTION -->
+  <section class="dash-section" id="section-overview">
+    <div class="stats-grid">
+      <div class="stat-card glass-card">
+        <div class="stat-top">
+          <div class="stat-icon volt"><i class="fa-solid fa-calendar-check"></i></div>
+          <span class="stat-trend up" id="statStreakBadge"><i class="fa-solid fa-fire"></i> Streak</span>
+        </div>
+        <div class="stat-value" id="statAttendance">0</div>
+        <div class="stat-label">Days Attended (Last 30d)</div>
+      </div>
+
+      <div class="stat-card glass-card">
+        <div class="stat-top">
+          <div class="stat-icon ice"><i class="fa-solid fa-id-card"></i></div>
+        </div>
+        <div class="stat-value" id="statMembership">--</div>
+        <div class="stat-label">Membership Status</div>
+      </div>
+
+      <div class="stat-card glass-card">
+        <div class="stat-top">
+          <div class="stat-icon coral"><i class="fa-solid fa-weight-scale"></i></div>
+        </div>
+        <div class="stat-value" id="statBmi">--</div>
+        <div class="stat-label">Body Mass Index (BMI)</div>
+      </div>
+
+      <div class="stat-card glass-card">
+        <div class="stat-top">
+          <div class="stat-icon warn"><i class="fa-solid fa-bolt"></i></div>
+        </div>
+        <div class="stat-value" id="statCalories">--</div>
+        <div class="stat-label">Daily Target Calories</div>
+      </div>
+    </div>
+
+    <div class="dash-grid-2">
+      <div class="panel glass-card">
+        <div class="panel-head">
+          <h3><i class="fa-solid fa-chart-column" style="color:var(--volt);"></i> Attendance Frequency</h3>
+        </div>
+        <div class="chart-wrap"><canvas id="attendanceChart"></canvas></div>
+      </div>
+
+      <div class="panel glass-card">
+        <div class="panel-head">
+          <h3><i class="fa-solid fa-id-card" style="color:var(--ice);"></i> Active Plan</h3>
+        </div>
+        <div id="membershipMiniCard">
+          <p class="text-muted" style="font-size:0.88rem;">Loading membership telemetry...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PROFILE SECTION -->
+  <section class="dash-section" id="section-profile" style="display:none;">
+    <div class="dash-grid-2">
+      <!-- Master Level Athlete ID Card -->
+      <div class="athlete-card glass-card">
+        <div class="athlete-card-header">
+          <div class="athlete-badge-top">
+            <span class="pulse-dot"></span>
+            <span>VERIFIED ATHLETE</span>
+          </div>
+          <span class="athlete-id-tag" id="athleteIdTag">ID #IP-8820</span>
+        </div>
+
+        <div class="athlete-profile-center">
+          <div class="athlete-avatar-wrap">
+            <div class="profile-avatar-lg" id="profileAvatarLg">LS</div>
+            <div class="avatar-glow-ring"></div>
+          </div>
+          <h2 class="athlete-name" id="profileName">Liam Sterling</h2>
+          <div class="athlete-tags-row">
+            <span class="role-tag" id="profileRole"><i class="fa-solid fa-shield-halved"></i> Member</span>
+            <span class="tier-tag" id="profileTierTag"><i class="fa-solid fa-crown"></i> Premium Tier</span>
+          </div>
+        </div>
+
+        <!-- Biometric Quick Stats Row -->
+        <div class="athlete-quick-stats">
+          <div class="quick-stat-box">
+            <span class="stat-k">Height</span>
+            <strong class="stat-v" id="quickHeight">180 cm</strong>
+          </div>
+          <div class="quick-stat-box">
+            <span class="stat-k">Weight</span>
+            <strong class="stat-v" id="quickWeight">78 kg</strong>
+          </div>
+          <div class="quick-stat-box">
+            <span class="stat-k">BMI</span>
+            <strong class="stat-v" id="quickBmi" style="color:var(--volt);">24.1</strong>
+          </div>
+        </div>
+
+        <!-- Detailed Key-Value Telemetry List -->
+        <div class="info-list-wrap">
+          <div class="info-row">
+            <div class="info-label"><i class="fa-regular fa-envelope"></i> Email</div>
+            <div class="info-value" id="infoEmail">member@gym.com</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label"><i class="fa-solid fa-phone"></i> Phone</div>
+            <div class="info-value" id="infoPhone">+91 88888 88888</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label"><i class="fa-solid fa-user"></i> Age & Gender</div>
+            <div class="info-value" id="infoAgeGender">26 yrs / Male</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label"><i class="fa-solid fa-dumbbell"></i> Assigned Coach</div>
+            <div class="info-value highlight" id="infoTrainer">Marcus Vance</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label"><i class="fa-regular fa-calendar-check"></i> Member Since</div>
+            <div class="info-value" id="infoJoin">Sept 2026</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel glass-card">
+        <div class="panel-head">
+          <h3>Edit Personal Information</h3>
+        </div>
+        <form id="editProfileForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editName">Full Name</label>
+              <input type="text" id="editName" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="editPhone">Phone Number</label>
+              <input type="tel" id="editPhone" class="form-control" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editAge">Age</label>
+              <input type="number" id="editAge" class="form-control" min="10" max="100" />
+            </div>
+            <div class="form-group">
+              <label for="editGender">Gender</label>
+              <select id="editGender" class="form-control">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editHeight">Height (cm)</label>
+              <input type="number" id="editHeight" class="form-control" placeholder="180" />
+            </div>
+            <div class="form-group">
+              <label for="editWeight">Weight (kg)</label>
+              <input type="number" id="editWeight" class="form-control" placeholder="75" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editActivity">Activity Level</label>
+              <select id="editActivity" class="form-control">
+                <option value="sedentary">Sedentary (Little or no exercise)</option>
+                <option value="light">Light (1-3 days/week)</option>
+                <option value="moderate" selected>Moderate (3-5 days/week)</option>
+                <option value="active">Active (6-7 days/week)</option>
+                <option value="very-active">Very Active (Twice daily training)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="editGoal">Fitness Goal</label>
+              <select id="editGoal" class="form-control">
+                <option value="weight-loss">Weight Loss / Fat Cut</option>
+                <option value="maintenance" selected>Maintenance</option>
+                <option value="lean-bulk">Lean Bulk</option>
+                <option value="muscle-gain">Hypertrophy / Muscle Gain</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="saveProfileBtn">Save Profile Changes</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MEMBERSHIP & UPGRADE SECTION -->
+  <section class="dash-section" id="section-membership" style="display:none;">
+    <div class="panel glass-card">
+      <div class="panel-head">
+        <h3>Current Membership Status</h3>
+        <button class="btn btn-primary btn-sm" id="upgradePlanBtn"><i class="fa-solid fa-crown"></i> Change / Upgrade Plan</button>
+      </div>
+      <div id="membershipDetails">
+        <p class="text-muted">Loading membership details...</p>
+      </div>
+    </div>
+
+    <div class="panel glass-card" style="margin-top:24px;">
+      <div class="panel-head">
+        <h3>Available Membership Plans</h3>
+      </div>
+      <div class="plans-grid" id="availablePlansGrid">
+        <!-- populated dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FITNESS & MACROS SECTION -->
+  <section class="dash-section" id="section-fitness" style="display:none;">
+    <div class="dash-grid-2">
+      <div class="panel glass-card">
+        <div class="panel-head">
+          <h3><i class="fa-solid fa-calculator" style="color:var(--volt);"></i> Biometric & Macro Calculator</h3>
+        </div>
+        <form id="fitnessCalcForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fHeight">Height (cm)</label>
+              <input type="number" id="fHeight" class="form-control" placeholder="180" required min="50" max="250" />
+            </div>
+            <div class="form-group">
+              <label for="fWeight">Weight (kg)</label>
+              <input type="number" id="fWeight" class="form-control" placeholder="78" required min="20" max="300" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="fActivity">Daily Activity Level</label>
+            <select id="fActivity" class="form-control">
+              <option value="sedentary">Sedentary (Desk job, minimal activity)</option>
+              <option value="light">Light Activity (Gym 1-3 days/week)</option>
+              <option value="moderate" selected>Moderate (Hard training 3-5 days/week)</option>
+              <option value="active">Active (Intense training 6-7 days/week)</option>
+              <option value="very-active">Very Active (Athletic training twice/day)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Primary Goal</label>
+            <div class="goal-chips" id="calcGoalChips">
+              <div class="goal-chip" data-goal="weight-loss">Fat Loss (-500 kcal)</div>
+              <div class="goal-chip" data-goal="maintenance">Maintenance</div>
+              <div class="goal-chip" data-goal="lean-bulk">Lean Bulk (+250 kcal)</div>
+              <div class="goal-chip active" data-goal="muscle-gain">Muscle Gain (+500 kcal)</div>
+            </div>
+            <input type="hidden" id="fGoal" value="muscle-gain" />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="calcSubmitBtn">
+            <i class="fa-solid fa-calculator"></i> Calculate & Save Targets
+          </button>
+        </form>
+      </div>
+
+      <!-- Results Display -->
+      <div class="panel glass-card">
+        <div class="panel-head">
+          <h3>Calculated Nutrition Targets</h3>
+        </div>
+        <div id="fitnessResultPanel">
+          <div class="calorie-target-card">
+            <div>
+              <div class="cal-lbl">Daily Target Calories</div>
+              <div class="cal-num" id="resTargetCal">--</div>
+            </div>
+            <div style="text-align:right;">
+              <span class="badge badge-active" id="resGoalBadge">Target</span>
+              <div style="font-size:0.8rem;color:var(--text-muted);margin-top:6px;">TDEE: <span id="resTdee">--</span> kcal</div>
+            </div>
+          </div>
+
+          <div class="macros-grid">
+            <div class="macro-box protein">
+              <div class="macro-name">Protein</div>
+              <div class="macro-grams"><span id="resProtein">--</span>g</div>
+              <div class="macro-cal"><span id="resProteinCal">--</span> kcal</div>
+            </div>
+            <div class="macro-box carbs">
+              <div class="macro-name">Carbs</div>
+              <div class="macro-grams"><span id="resCarbs">--</span>g</div>
+              <div class="macro-cal"><span id="resCarbsCal">--</span> kcal</div>
+            </div>
+            <div class="macro-box fats">
+              <div class="macro-name">Fats</div>
+              <div class="macro-grams"><span id="resFat">--</span>g</div>
+              <div class="macro-cal"><span id="resFatCal">--</span> kcal</div>
+            </div>
+          </div>
+
+          <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--border-glass);display:flex;justify-content:space-between;font-size:0.85rem;">
+            <span class="text-muted">BMR (Basal Metabolic Rate):</span>
+            <strong id="resBmr">-- kcal</strong>
+          </div>
+          <div style="margin-top:8px;display:flex;justify-content:space-between;font-size:0.85rem;">
+            <span class="text-muted">BMI Classification:</span>
+            <strong id="resBmiCategory">--</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PROGRESS TRACKING SECTION -->
+  <section class="dash-section" id="section-progress" style="display:none;">
+    <div class="dash-grid-2">
+      <div class="panel glass-card">
+        <div class="panel-head">
+          <h3><i class="fa-solid fa-chart-line" style="color:var(--volt);"></i> Weight Progression</h3>
+        </div>
+        <div class="chart-wrap"><canvas id="progressChart"></canvas></div>
+      </div>
+
+      <div class="panel glass-card">
+        <div class="panel-head">
+          <h3>Log New Progress Check-in</h3>
+        </div>
+        <form id="logProgressForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pWeight">Current Weight (kg)</label>
+              <input type="number" id="pWeight" class="form-control" step="0.1" placeholder="78.0" required />
+            </div>
+            <div class="form-group">
+              <label for="pBodyFat">Body Fat % (Optional)</label>
+              <input type="number" id="pBodyFat" class="form-control" step="0.1" placeholder="14.5" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pChest">Chest (cm)</label>
+              <input type="number" id="pChest" class="form-control" step="0.5" placeholder="102" />
+            </div>
+            <div class="form-group">
+              <label for="pWaist">Waist (cm)</label>
+              <input type="number" id="pWaist" class="form-control" step="0.5" placeholder="82" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="pNotes">Workout & Energy Notes</label>
+            <input type="text" id="pNotes" class="form-control" placeholder="Feeling strong on bench press, good sleep..." />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Log Progress Entry</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="panel glass-card" style="margin-top:24px;">
+      <div class="panel-head">
+        <h3>Progress History Logs</h3>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Weight</th><th>Body Fat %</th><th>Chest</th><th>Waist</th><th>Notes</th><th>Action</th></tr></thead>
+          <tbody id="progressTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. WORKOUT ROUTINE SECTION -->
+  <section class="dash-section" id="section-workout" style="display:none;">
+    <div class="panel glass-card">
+      <div class="panel-head">
+        <h3><i class="fa-solid fa-dumbbell" style="color:var(--volt);"></i> Your Assigned Workout Split</h3>
+      </div>
+      <div id="workoutContent">
+        <p class="text-muted">Loading workout routine...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. DIET PLAN SECTION -->
+  <section class="dash-section" id="section-diet" style="display:none;">
+    <div class="panel glass-card">
+      <div class="panel-head">
+        <h3><i class="fa-solid fa-apple-whole" style="color:var(--emerald);"></i> Your Nutrition & Diet Plan</h3>
+      </div>
+      <div id="dietContent">
+        <p class="text-muted">Loading meal plan...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. ATTENDANCE SECTION -->
+  <section class="dash-section" id="section-attendance" style="display:none;">
+    <div class="panel glass-card">
+      <div class="panel-head">
+        <h3><i class="fa-solid fa-calendar-check" style="color:var(--volt);"></i> Gym Check-in Log</h3>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Check-In Time</th><th>Status</th></tr></thead>
+          <tbody id="attendanceTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. PAYMENTS SECTION -->
+  <section class="dash-section" id="section-payments" style="display:none;">
+    <div class="panel glass-card">
+      <div class="panel-head">
+        <h3><i class="fa-solid fa-receipt" style="color:var(--volt);"></i> Billing & Payment History</h3>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Amount</th><th>Method</th><th>Transaction ID</th><th>Status</th></tr></thead>
+          <tbody id="paymentsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Plan Checkout & Upgrade Modal -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal-box glass-card">
+    <div class="modal-head">
+      <h3 id="checkoutModalTitle">Enroll in Plan</h3>
+      <button class="modal-close" id="closeCheckoutModal"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="checkoutForm">
+      <div class="form-group">
+        <label for="coPlan">Select Plan Tier</label>
+        <select id="coPlan" class="form-control">
+          <option value="Basic">Basic — ₹999 / mo</option>
+          <option value="Standard">Standard — ₹1,999 / mo</option>
+          <option value="Premium" selected>Premium — ₹2,999 / mo</option>
+          <option value="Elite">Elite — ₹4,999 / mo</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="coDuration">Billing Duration</label>
+        <select id="coDuration" class="form-control">
+          <option value="1">1 Month</option>
+          <option value="3" selected>3 Months</option>
+          <option value="6">6 Months (Save 10%)</option>
+          <option value="12">12 Months (Save 20%)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="coPaymentMethod">Payment Gateway Simulation</label>
+        <select id="coPaymentMethod" class="form-control">
+          <option value="card">Credit / Debit Card (Instant Sandbox Approval)</option>
+          <option value="upi">UPI / QR Code</option>
+          <option value="netbanking">Net Banking</option>
+        </select>
+      </div>
+
+      <div style="background:var(--bg-elevated);padding:16px;border-radius:var(--radius-md);margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;">
+        <span class="text-secondary">Total Amount Payable:</span>
+        <span class="plan-price" style="font-size:1.8rem;margin:0;" id="coTotalAmount">₹8,997</span>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="coConfirmBtn">
+        <i class="fa-solid fa-lock"></i> Authorize & Activate Membership
+      </button>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
