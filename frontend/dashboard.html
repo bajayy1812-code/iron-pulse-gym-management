@@ -61,7 +61,7 @@
   <div class="dash-topbar">
     <div class="dash-title">
       <h1 id="pageTitle">Overview</h1>
-      <p id="pageSubtitle">Your live athletic telemetry and training snapshot.</p>
+      <p id="pageSubtitle">Your live athletic data and training snapshot.</p>
     </div>
     <div class="dash-actions">
       <button class="btn btn-primary btn-sm" id="checkInBtn">
@@ -120,7 +120,7 @@
           <h3><i class="fa-solid fa-id-card" style="color:var(--ice);"></i> Active Plan</h3>
         </div>
         <div id="membershipMiniCard">
-          <p class="text-muted" style="font-size:0.88rem;">Loading membership telemetry...</p>
+          <p class="text-muted" style="font-size:0.88rem;">Loading membership data...</p>
         </div>
       </div>
     </div>
@@ -510,12 +510,12 @@
         <select id="coDuration" class="form-control">
           <option value="1">1 Month</option>
           <option value="3" selected>3 Months</option>
-          <option value="6">6 Months (Save 10%)</option>
-          <option value="12">12 Months (Save 20%)</option>
+          <option value="6">6 Months</option>
+          <option value="12">12 Months</option>
         </select>
       </div>
       <div class="form-group">
-        <label for="coPaymentMethod">Payment Gateway Simulation</label>
+        <label for="coPaymentMethod">Simulated payment · No real charge</label>
         <select id="coPaymentMethod" class="form-control">
           <option value="card">Credit / Debit Card (Instant Sandbox Approval)</option>
           <option value="upi">UPI / QR Code</option>
@@ -529,7 +529,7 @@
       </div>
 
       <button type="submit" class="btn btn-primary btn-block" id="coConfirmBtn">
-        <i class="fa-solid fa-lock"></i> Authorize & Activate Membership
+        <i class="fa-solid fa-lock"></i> Simulate payment and activate
       </button>
     </form>
   </div>

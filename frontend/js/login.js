@@ -4,9 +4,51 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   // Redirect already-logged-in users straight to their dashboard.
-  if (Auth.isLoggedIn()) {
+  const dialog = document.getElementById('forgotModal');
+  const recovery = document.getElementById('recovery');
+  const field = document.getElementById('recoveryValue');
+  const status = document.getElementById('recoveryStatus');
+  const submit = document.getElementById('recoverBtn');
+  let token = new URLSearchParams(location.hash.slice(1)).get('reset');
+  if (token) {
+    history.replaceState(null, '', location.pathname + location.search);
+    document.getElementById('recoveryLabel').textContent = 'New password (at least 6 characters)';
+    field.type = 'password';
+    field.minLength = 6;
+    field.autocomplete = 'new-password';
+    submit.textContent = 'Save password';
+    dialog.showModal();
+  }
+  recovery.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    submit.disabled = true;
+    status.textContent = 'Please wait…';
+    try {
+      const result = await apiRequest(token ? '/reset-password' : '/forgot-password', {
+        method: 'POST', body: JSON.stringify(token ? { token, password: field.value } : { email: field.value.trim() }),
+      });
+      if (!result.success) throw new Error('Please try again.');
+      if (token) {
+        Auth.clearSession();
+        history.replaceState(null, '', location.pathname + location.search + '#updated');
+        location.reload();
+        return;
+      }
+      status.textContent = 'If an active account matches, check your inbox for a link valid for 15 minutes. If it does not arrive, contact the front desk.';
+    } catch (err) {
+      status.textContent = err.message;
+    } finally {
+      submit.disabled = false;
+    }
+  });
+  if (location.hash === '#updated') {
+    history.replaceState(null, '', location.pathname + location.search);
+    showToast('Password updated. Log in with your new password.', 'success');
+  }
+  if (!token && Auth.isLoggedIn()) {
     const user = Auth.getUser();
-    window.location.href = user?.role === 'admin' ? 'admin.html' : 'dashboard.html';
+    window.location.href = user?.role === 'admin' ? 'admin.html' : memberDestination;
     return;
   }
 
@@ -16,9 +58,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const loginBtn = document.getElementById('loginBtn');
   const loginBtnText = document.getElementById('loginBtnText');
 
+  const requestError = form.querySelector('.request-error');
+  const fields = [...form.querySelectorAll('.form-error')].map(error => {
+    const input = document.getElementById(error.id === 'confirmError' ? 'confirmPassword' : error.id.replace('Error', ''));
+    input.setAttribute('aria-describedby', error.id);
+    input.addEventListener('input', () => {
+      error.classList.remove('show');
+      input.removeAttribute('aria-invalid');
+      requestError.textContent = '';
+    });
+    return { input, error };
+  });
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
+    if (loginBtn.disabled) return;
+    requestError.textContent = '';
+    const label = loginBtnText.innerHTML;
     let valid = true;
     if (!/^\S+@\S+\.\S+$/.test(emailInput.value)) {
       document.getElementById('emailError').classList.add('show');
@@ -34,7 +91,11 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('passwordError').classList.remove('show');
     }
 
-    if (!valid) return;
+    fields.forEach(({input, error}) => input.setAttribute('aria-invalid', String(error.classList.contains('show'))));
+    if (!valid) {
+      form.querySelector('[aria-invalid="true"]')?.focus();
+      return;
+    }
 
     loginBtn.disabled = true;
     loginBtnText.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Logging in...';
@@ -42,49 +103,25 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const data = await apiRequest('/auth/login', {
         method: 'POST',
-        body: JSON.stringify({ email: emailInput.value.trim(), password: passwordInput.value }),
+        body: JSON.stringify({ email: emailInput.value.trim(), password: passwordInput.value, rememberMe: document.getElementById("rememberMe").checked }),
       });
 
       Auth.setSession(data.token, data.user);
       showToast('Login successful! Redirecting...', 'success');
 
       setTimeout(() => {
-        window.location.href = data.user.role === 'admin' ? 'admin.html' : 'dashboard.html';
+        window.location.href = data.user.role === 'admin' ? 'admin.html' : memberDestination;
       }, 600);
     } catch (err) {
-      showToast(err.message, 'error');
+      requestError.textContent = err.message;
+      requestError.scrollIntoView({block: 'nearest'});
       loginBtn.disabled = false;
-      loginBtnText.textContent = 'Log In';
+      loginBtnText.innerHTML = label;
     }
   });
 
-  // ---------- Forgot Password Modal (frontend UI only) ----------
-  const forgotModal = document.getElementById('forgotModal');
-  const forgotLink = document.getElementById('forgotPasswordLink');
-  const closeForgotModal = document.getElementById('closeForgotModal');
-  const cancelForgot = document.getElementById('cancelForgot');
-  const sendResetLink = document.getElementById('sendResetLink');
-
-  forgotLink?.addEventListener('click', (e) => {
-    e.preventDefault();
-    forgotModal.classList.add('open');
-  });
-
-  [closeForgotModal, cancelForgot].forEach((btn) =>
-    btn?.addEventListener('click', () => forgotModal.classList.remove('open'))
-  );
-
-  forgotModal?.addEventListener('click', (e) => {
-    if (e.target === forgotModal) forgotModal.classList.remove('open');
-  });
-
-  sendResetLink?.addEventListener('click', () => {
-    const email = document.getElementById('resetEmail').value;
-    if (!/^\S+@\S+\.\S+$/.test(email)) {
-      showToast('Please enter a valid email address', 'error');
-      return;
-    }
-    forgotModal.classList.remove('open');
-    showToast('If an account exists for that email, a reset link has been sent.', 'success');
+  document.getElementById('forgotPasswordLink').addEventListener('click', event => {
+    event.preventDefault();
+    document.getElementById('forgotModal').showModal();
   });
 });

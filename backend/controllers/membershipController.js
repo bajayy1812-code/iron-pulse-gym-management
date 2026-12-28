@@ -20,7 +20,7 @@ const getMemberships = asyncHandler(async (req, res) => {
 
   const memberships = await Membership.find(filter)
     .populate('user', 'name email')
-    .sort({ createdAt: -1 });
+    .sort({ createdAt: -1 }).lean();
 
   res.status(200).json({ success: true, count: memberships.length, memberships });
 });
@@ -78,7 +78,10 @@ const createMembership = asyncHandler(async (req, res) => {
 // @access  Private
 const checkoutMembership = asyncHandler(async (req, res) => {
   const { plan, durationMonths } = req.body;
-  const months = Number(durationMonths) || 1;
+  const months = durationMonths === undefined ? 1 : Number(durationMonths);
+  if (![1, 3, 6, 12].includes(months) || !['card', 'upi', 'netbanking', 'cash'].includes(req.body.method ?? 'card')) {
+    return res.status(400).json({ success: false, message: 'Invalid billing duration or payment method' });
+  }
 
   const price = getPlanPrice(plan, months);
   if (price === null) {

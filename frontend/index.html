@@ -14,7 +14,7 @@
 
 <!-- Core Stylesheets -->
 <link rel="stylesheet" href="css/style.css" />
-<link rel="stylesheet" href="css/responsive.css" />
+
 <style>
   /* Landing page specialized interactive widgets */
   .bmi-widget-card {
@@ -177,23 +177,20 @@
     transform: translateY(-2px);
   }
 </style>
+<link rel="stylesheet" href="css/responsive.css" />
 </head>
 <body>
 
-<!-- Preloader -->
-<div class="preloader" id="preloader">
-  <div class="preloader-mark"><i class="fa-solid fa-bolt"></i></div>
-  <div class="preloader-bar"><span id="preloaderFill"></span></div>
-</div>
+
 
 <!-- Scroll Progress Bar -->
 <div class="scroll-progress" id="scrollProgress"></div>
 
-<!-- Cursor Ambient Glow -->
-<div class="cursor-glow" id="cursorGlow"></div>
+
+
 
 <!-- Notifications Stack -->
-<div class="toast-container" id="toastContainer"></div>
+<div class="toast-container" id="toastContainer" role="status"></div>
 
 <!-- ================= NAVIGATION ================= -->
 <nav class="navbar" id="navbar">
@@ -202,19 +199,19 @@
 
     <ul class="nav-links" id="navLinks">
       <li><a href="#home">Home</a></li>
-      <li><a href="#why-us">Pillars</a></li>
+      <li><a href="#why-us">Why us</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#plans">Membership</a></li>
       <li><a href="#trainers">Coaches</a></li>
-      <li><a href="#calculator">Biometrics</a></li>
+      <li><a href="#calculator">BMI</a></li>
       <li><a href="#contact">Studio</a></li>
       <span class="nav-indicator" id="navIndicator"></span>
     </ul>
 
     <div class="nav-actions">
-      <a href="login.html" class="btn btn-outline btn-sm">Member Log In</a>
-      <a href="register.html" class="btn btn-primary btn-sm">Join Studio</a>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
+      <a href="login.html" class="btn btn-outline btn-sm">Log in</a>
+      <a href="register.html" class="btn btn-primary btn-sm">Join</a>
+      <button class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation menu">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -231,11 +228,11 @@
         <span>TRAIN WITH PURPOSE.</span><br />
         <span class="highlight">TRACK EVERY REP.</span>
       </h1>
-      <p>Iron Pulse fuses elite athletic coaching with an enterprise telemetry platform. Seamlessly log your attendance, custom workout splits, macro targets, and body metrics — all in one place.</p>
+      <p>Work with a coach in Anna Nagar, Chennai. View your workouts, check in at the gym and track your progress from one dashboard.</p>
 
       <div class="hero-actions">
-        <a href="register.html" class="btn btn-primary magnetic"><i class="fa-solid fa-bolt"></i> Start 7-Day Trial</a>
-        <a href="#plans" class="btn btn-outline magnetic">Explore Plans</a>
+        <a href="register.html" class="btn btn-primary"><i class="fa-solid fa-bolt"></i> Create account</a>
+        <a href="#plans" class="btn btn-outline">Explore Plans</a>
       </div>
 
       <div class="hero-stats">
@@ -254,13 +251,13 @@
       </div>
     </div>
 
-    <div class="hero-visual glass-card" data-tilt data-tilt-max="6">
-      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80" alt="Athlete training with barbell" />
+    <div class="hero-visual glass-card">
+      <img fetchpriority="high" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80" alt="Athlete training with barbell" />
       <div class="pulse-tag">
         <span class="pulse-dot"></span>
         <div>
-          <strong style="font-size:0.88rem;display:block;">Live Studio Session Active</strong>
-          <span style="font-size:0.78rem;color:var(--text-muted);">Strength & Hypertrophy Split · 28 members checked in</span>
+          <strong style="font-size:0.88rem;display:block;">Inside Iron Pulse</strong>
+          <span style="font-size:0.78rem;color:var(--text-muted);">Strength training · Anna Nagar, Chennai</span>
         </div>
       </div>
     </div>
@@ -276,37 +273,37 @@
     </div>
 
     <div class="features-grid">
-      <div class="feature-card glass-card" data-tilt data-tilt-max="8">
+      <div class="feature-card glass-card"-max="8">
         <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
         <h3>Telemetric Progress Tracking</h3>
         <p>Every session is digitally cataloged — attendance, sets, reps, and body metrics — allowing your coach to calibrate your progression in real time.</p>
       </div>
 
-      <div class="feature-card glass-card" data-tilt data-tilt-max="8">
+      <div class="feature-card glass-card"-max="8">
         <div class="feature-icon"><i class="fa-solid fa-user-doctor"></i></div>
         <h3>Certified Master Coaches</h3>
         <p>Our trainers hold elite strength & conditioning certifications, biomechanics degrees, and active sports nutrition credentials.</p>
       </div>
 
-      <div class="feature-card glass-card" data-tilt data-tilt-max="8">
+      <div class="feature-card glass-card"-max="8">
         <div class="feature-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
         <h3>High-Performance Member Portal</h3>
         <p>Monitor your active membership, assigned workout split, calorie-counted nutrition targets, and payment receipts from any device.</p>
       </div>
 
-      <div class="feature-card glass-card" data-tilt data-tilt-max="8">
+      <div class="feature-card glass-card"-max="8">
         <div class="feature-icon"><i class="fa-solid fa-dumbbell"></i></div>
         <h3>Commercial Hammer Strength Rig</h3>
         <p>Equipped with competition-grade Eleiko barbells, calibrated steel plates, multi-axis cable towers, and precision cardio machines.</p>
       </div>
 
-      <div class="feature-card glass-card" data-tilt data-tilt-max="8">
+      <div class="feature-card glass-card"-max="8">
         <div class="feature-icon"><i class="fa-solid fa-utensils"></i></div>
         <h3>Calculated Macronutrient Architecture</h3>
         <p>Personalized BMR, TDEE, and macro gram allocations calculated specifically for your exact training goal (cut, bulk, or maintain).</p>
       </div>
 
-      <div class="feature-card glass-card" data-tilt data-tilt-max="8">
+      <div class="feature-card glass-card"-max="8">
         <div class="feature-icon"><i class="fa-solid fa-shield-heart"></i></div>
         <h3>Medical-Grade Hygiene & Climate</h3>
         <p>HEPA-filtered climate-controlled air rotation, sanitized equipment stations, and continuous floor coaching throughout operating hours.</p>
@@ -344,33 +341,33 @@
       <!-- Basic -->
       <div class="plan-card glass-card">
         <h3>Basic</h3>
-        <div class="plan-price">₹<span data-count-target="999">0</span><span class="unit">/mo</span></div>
+        <div class="plan-price">₹999<span class="unit">/mo</span></div>
         <ul class="plan-features">
           <li><i class="fa-solid fa-check"></i> Gym floor & free weight access</li>
           <li><i class="fa-solid fa-check"></i> Locker room & shower access</li>
           <li><i class="fa-solid fa-check"></i> Member portal attendance tracking</li>
         </ul>
-        <a href="register.html" class="btn btn-outline btn-block">Choose Basic</a>
+        <a href="register.html?plan=Basic" class="btn btn-outline btn-block">Choose Basic</a>
       </div>
 
       <!-- Standard -->
       <div class="plan-card glass-card">
         <h3>Standard</h3>
-        <div class="plan-price">₹<span data-count-target="1999">0</span><span class="unit">/mo</span></div>
+        <div class="plan-price">₹1,999<span class="unit">/mo</span></div>
         <ul class="plan-features">
           <li><i class="fa-solid fa-check"></i> Everything in Basic</li>
           <li><i class="fa-solid fa-check"></i> Unlimited group fitness classes</li>
           <li><i class="fa-solid fa-check"></i> Personalized TDEE & macro targets</li>
           <li><i class="fa-solid fa-check"></i> 1 coach fitness assessment</li>
         </ul>
-        <a href="register.html" class="btn btn-outline btn-block">Choose Standard</a>
+        <a href="register.html?plan=Standard" class="btn btn-outline btn-block">Choose Standard</a>
       </div>
 
       <!-- Premium (Featured) -->
       <div class="plan-card glass-card featured">
         <span class="plan-badge">Most Popular</span>
         <h3>Premium</h3>
-        <div class="plan-price">₹<span data-count-target="2999">0</span><span class="unit">/mo</span></div>
+        <div class="plan-price">₹2,999<span class="unit">/mo</span></div>
         <ul class="plan-features">
           <li><i class="fa-solid fa-check"></i> Everything in Standard</li>
           <li><i class="fa-solid fa-check"></i> 1-on-1 personal trainer sessions</li>
@@ -378,20 +375,20 @@
           <li><i class="fa-solid fa-check"></i> Tailored calorie-counted diet plan</li>
           <li><i class="fa-solid fa-check"></i> Full progress & measurement tracking</li>
         </ul>
-        <a href="register.html" class="btn btn-primary btn-block">Choose Premium</a>
+        <a href="register.html?plan=Premium" class="btn btn-primary btn-block">Choose Premium</a>
       </div>
 
       <!-- Elite -->
       <div class="plan-card glass-card">
         <h3>Elite</h3>
-        <div class="plan-price">₹<span data-count-target="4999">0</span><span class="unit">/mo</span></div>
+        <div class="plan-price">₹4,999<span class="unit">/mo</span></div>
         <ul class="plan-features">
           <li><i class="fa-solid fa-check"></i> Everything in Premium</li>
           <li><i class="fa-solid fa-check"></i> Dedicated personal coach assigned</li>
           <li><i class="fa-solid fa-check"></i> Weekly nutrition & macro consultations</li>
           <li><i class="fa-solid fa-check"></i> Priority class booking & recovery suite</li>
         </ul>
-        <a href="register.html" class="btn btn-outline btn-block">Choose Elite</a>
+        <a href="register.html?plan=Elite" class="btn btn-outline btn-block">Choose Elite</a>
       </div>
     </div>
   </div>
@@ -402,29 +399,29 @@
   <div class="container">
     <div class="bmi-widget-card glass-card">
       <div>
-        <div class="eyebrow">Quick Biometrics Check</div>
+        <div class="eyebrow">BMI calculator</div>
         <h2 style="font-size:2.4rem;margin-bottom:16px;">CALCULATE YOUR CURRENT BMI</h2>
-        <p class="text-secondary" style="margin-bottom:24px;">Get an immediate body mass index analysis before creating your full account. Members unlock our comprehensive TDEE & macro allocation engine in their dashboard.</p>
+        <p class="text-secondary" style="margin-bottom:24px;">Enter your height in centimetres and weight in kilograms. Decimal values are welcome.</p>
 
         <form id="landingBmiForm" onsubmit="calculateLandingBmi(event)">
           <div class="form-row">
             <div class="form-group">
               <label for="lHeight">Height (cm)</label>
-              <input type="number" id="lHeight" class="form-control" placeholder="175" required />
+              <input type="number" min="30" step="any" id="lHeight" max="300" class="form-control" placeholder="175" required />
             </div>
             <div class="form-group">
               <label for="lWeight">Weight (kg)</label>
-              <input type="number" id="lWeight" class="form-control" placeholder="74" required />
+              <input type="number" min="0.1" step="any" id="lWeight" max="700" class="form-control" placeholder="74" required />
             </div>
           </div>
-          <button type="submit" class="btn btn-primary btn-block">Analyze Biometrics</button>
+          <button type="submit" class="btn btn-primary btn-block">Calculate BMI</button>
         </form>
       </div>
 
       <div style="background:var(--bg-elevated);padding:34px;border-radius:var(--radius-lg);border:1px solid var(--border-glass);text-align:center;">
-        <div class="text-muted" style="font-size:0.8rem;text-transform:uppercase;letter-spacing:1.5px;font-weight:700;">Biometric Result</div>
-        <div class="plan-price" style="font-size:3.6rem;margin:12px 0;" id="lBmiResult">24.2</div>
-        <div id="lBmiCategory" class="badge badge-active" style="font-size:0.9rem;padding:6px 16px;">Normal Weight Range</div>
+        <div class="text-muted" style="font-size:0.8rem;text-transform:uppercase;letter-spacing:1.5px;font-weight:700;">Your BMI</div>
+        <div class="plan-price" style="font-size:3.6rem;margin:12px 0;" id="lBmiResult" aria-live="polite">—</div>
+        <div id="lBmiCategory" class="badge" role="status" style="font-size:0.9rem;padding:6px 16px;">Enter your measurements</div>
         <p class="text-muted" style="font-size:0.85rem;margin-top:20px;line-height:1.5;">Register today to get custom calories, protein goals, and hypertrophy routines matching your BMI.</p>
         <a href="register.html" class="btn btn-outline btn-sm btn-block" style="margin-top:16px;">Create Member Account</a>
       </div>
@@ -443,7 +440,7 @@
     <div class="trainers-grid">
       <div class="trainer-card glass-card">
         <div class="trainer-photo">
-          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500&q=80" alt="Arjun Mehta — Head Coach" />
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500&q=80" alt="Arjun Mehta — Head Coach" />
         </div>
         <div class="trainer-info">
           <h4>Arjun Mehta</h4>
@@ -453,7 +450,7 @@
 
       <div class="trainer-card glass-card">
         <div class="trainer-photo">
-          <img src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?w=500&q=80" alt="Sara Iyer — HIIT Specialist" />
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?w=500&q=80" alt="Sara Iyer — HIIT Specialist" />
         </div>
         <div class="trainer-info">
           <h4>Sara Iyer</h4>
@@ -463,7 +460,7 @@
 
       <div class="trainer-card glass-card">
         <div class="trainer-photo">
-          <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=500&q=80" alt="Marcus Vance — Master Trainer" />
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=500&q=80" alt="Marcus Vance — Master Trainer" />
         </div>
         <div class="trainer-info">
           <h4>Marcus Vance</h4>
@@ -473,7 +470,7 @@
 
       <div class="trainer-card glass-card">
         <div class="trainer-photo">
-          <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500&q=80" alt="Priya Nair — Recovery Specialist" />
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500&q=80" alt="Priya Nair — Recovery Specialist" />
         </div>
         <div class="trainer-info">
           <h4>Priya Nair</h4>
@@ -497,7 +494,7 @@
         <div class="testimonial-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
         <p class="testimonial-quote">"The member dashboard with live calorie tracking and coach-assigned routines completely transformed my training consistency. Down 9kg of pure fat in 12 weeks."</p>
         <div class="testimonial-author">
-          <img class="author-avatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&q=80" alt="Rohan Verma" />
+          <img loading="lazy" class="author-avatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&q=80" alt="Rohan Verma" />
           <div><strong>Rohan Verma</strong><div class="text-muted" style="font-size:0.78rem;">Premium Member · 8 Months</div></div>
         </div>
       </div>
@@ -506,7 +503,7 @@
         <div class="testimonial-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
         <p class="testimonial-quote">"World-class equipment, supportive coaches, and seamless digital check-in. The best athletic environment in Chennai without a doubt."</p>
         <div class="testimonial-author">
-          <img class="author-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Ananya Sharma" />
+          <img loading="lazy" class="author-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Ananya Sharma" />
           <div><strong>Ananya Sharma</strong><div class="text-muted" style="font-size:0.78rem;">Elite Member · 1 Year</div></div>
         </div>
       </div>
@@ -515,7 +512,7 @@
         <div class="testimonial-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
         <p class="testimonial-quote">"Having my diet split and progressive overload workouts right on my phone makes every gym visit purposeful and focused."</p>
         <div class="testimonial-author">
-          <img class="author-avatar" src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&q=80" alt="Karthik Rajan" />
+          <img loading="lazy" class="author-avatar" src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&q=80" alt="Karthik Rajan" />
           <div><strong>Karthik Rajan</strong><div class="text-muted" style="font-size:0.78rem;">Standard Member · 6 Months</div></div>
         </div>
       </div>
@@ -534,16 +531,17 @@
 
         <ul class="info-list" style="margin-bottom:28px;">
           <li><span>Studio Address</span><strong>42 High Performance Way, Anna Nagar, Chennai</strong></li>
-          <li><span>Direct Desk Phone</span><strong>+91 99999 99999</strong></li>
+          <li><span>Direct Desk Phone</span><a href="tel:+919999999999">+91 99999 99999</a></li>
           <li><span>Operating Hours</span><strong>24/7 Access for Enrolled Members</strong></li>
         </ul>
       </div>
 
       <div>
         <form id="contactForm">
+          <p style="margin-bottom:16px">Email the front desk or copy your message to send yourself.</p>
           <div class="form-group">
             <label for="cName">Your Name</label>
-            <input type="text" id="cName" class="form-control" placeholder="John Doe" required />
+            <input type="text" id="cName" maxlength="100" class="form-control" placeholder="John Doe" required />
           </div>
           <div class="form-group">
             <label for="cEmail">Email Address</label>
@@ -551,11 +549,13 @@
           </div>
           <div class="form-group">
             <label for="cMessage">Inquiry Details</label>
-            <textarea id="cMessage" class="form-control" rows="3" placeholder="Tell us about your fitness goals..." required></textarea>
+            <textarea id="cMessage" maxlength="3000" class="form-control" rows="3" placeholder="Tell us about your fitness goals..." required></textarea>
           </div>
           <button type="submit" class="btn btn-primary btn-block" id="contactSubmitBtn">
-            <span id="contactSubmitLabel">Send Inquiry</span>
+            <span id="contactSubmitLabel">Send inquiry</span>
           </button>
+          <button type="button" class="btn btn-outline btn-block" id="copyInquiry">Copy inquiry</button>
+          <p id="contactStatus" role="status"></p>
         </form>
       </div>
     </div>
@@ -568,7 +568,7 @@
     <div class="footer-grid">
       <div>
         <a href="index.html" class="logo" style="margin-bottom:16px;"><i class="fa-solid fa-bolt"></i> IRON PULSE</a>
-        <p class="text-secondary" style="font-size:0.9rem;max-width:320px;line-height:1.6;">Precision strength training, metabolic conditioning, and telemetry management engineered for high performance.</p>
+        <p class="text-secondary" style="font-size:0.9rem;max-width:320px;line-height:1.6;">Strength training and personal coaching in Anna Nagar, Chennai.</p>
       </div>
       <div class="footer-col">
         <h5>Explore</h5>
@@ -590,31 +590,32 @@
       </div>
       <div class="footer-col">
         <h5>Connect</h5>
-        <div class="social-links" style="margin-top:10px;">
-          <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
-          <a href="#" class="social-link"><i class="fa-brands fa-youtube"></i></a>
-          <a href="#" class="social-link"><i class="fa-brands fa-x-twitter"></i></a>
-        </div>
+        <a href="tel:+919999999999">Call the front desk</a>
       </div>
     </div>
 
     <div class="footer-bottom">
       <div>© 2026 Iron Pulse Athletic Systems. All rights reserved.</div>
-      <div>Designed for Elite Athletic Development.</div>
+      <div><a href="policies.html">Membership terms &amp; privacy</a></div>
     </div>
   </div>
 </footer>
 
 <script src="js/script.js"></script>
 <script>
+document.getElementById('landingBmiForm').addEventListener('input', () => {
+  document.getElementById('lBmiResult').textContent = '—';
+  document.getElementById('lBmiCategory').style.color = '';
+  document.getElementById('lBmiCategory').textContent = 'Enter your measurements';
+});
 function calculateLandingBmi(e) {
   e.preventDefault();
   const h = Number(document.getElementById('lHeight').value);
   const w = Number(document.getElementById('lWeight').value);
-  if (!h || !w) return;
+  if (!e.target.reportValidity() || h <= 0 || w <= 0) return;
   const bmi = calcBmi(h, w);
-  const cat = getBmiCategory(bmi);
-  document.getElementById('lBmiResult').textContent = bmi;
+  const cat = getBmiCategory(w / ((h / 100) ** 2));
+  document.getElementById('lBmiResult').textContent = bmi.toFixed(1);
   const catEl = document.getElementById('lBmiCategory');
   catEl.textContent = cat.label;
   catEl.style.color = cat.color;

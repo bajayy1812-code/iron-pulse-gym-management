@@ -74,7 +74,8 @@ const Auth = {
     }
   },
   setSession(_token, user) {
-    localStorage.setItem('ip_user', JSON.stringify(user));
+    const { _id, name, email, role } = user;
+    localStorage.setItem('ip_user', JSON.stringify({ _id, name, email, role }));
   },
   clearSession() {
     localStorage.removeItem('ip_user');
@@ -120,13 +121,14 @@ async function apiRequest(endpoint, options = {}) {
       headers,
     });
   } catch (err) {
-    throw new Error('Cannot reach the server. Is the backend running on port 5000?');
+    throw new Error('Cannot reach the server. Check your connection and try again.');
   }
 
   let data;
   try {
     data = await response.json();
   } catch {
+    if (response.ok && response.status !== 204) throw new Error('Unexpected server response. Please try again.');
     data = {};
   }
 
@@ -139,7 +141,7 @@ async function apiRequest(endpoint, options = {}) {
         window.location.href = 'login.html';
       }
     }
-    throw new Error(data.message || `Request failed (${response.status})`);
+    throw new Error(data.errors?.[0]?.message || data.message || `Request failed (${response.status})`);
   }
   return data;
 }
@@ -185,15 +187,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const navToggle = document.getElementById('navToggle');
   const navLinks = document.getElementById('navLinks');
   if (navToggle && navLinks) {
-    navToggle.addEventListener('click', () => {
-      navLinks.classList.toggle('mobile-open');
-      navToggle.classList.toggle('active');
+    function setMenu(open) {
+      navLinks.classList.toggle('mobile-open', open);
+      navToggle.classList.toggle('active', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+    }
+    navToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('mobile-open')));
+    document.addEventListener('click', event => {
+      if (!navToggle.contains(event.target)) setMenu(false);
     });
-    navLinks.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('mobile-open');
-        navToggle.classList.remove('active');
-      });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && navLinks.classList.contains('mobile-open')) {
+        setMenu(false);
+        navToggle.focus();
+      }
     });
   }
 
@@ -393,62 +400,41 @@ document.addEventListener('DOMContentLoaded', () => {
   // ---------- Contact Form (Landing Page) ----------
   const contactForm = document.getElementById('contactForm');
   if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      let valid = true;
-
-      const name = document.getElementById('cName');
-      const email = document.getElementById('cEmail');
-      const message = document.getElementById('cMessage');
-
-      [name, email, message].forEach((field) => {
-        const errorEl = field.nextElementSibling;
-        const isEmail = field.id === 'cEmail';
-        const ok = isEmail ? /^\S+@\S+\.\S+$/.test(field.value) : field.value.trim().length > 0;
-        if (!ok) {
-          errorEl?.classList.add('show');
-          field.classList.remove('shake');
-          void field.offsetWidth; // restart animation
-          field.classList.add('shake');
-          valid = false;
-        } else {
-          errorEl?.classList.remove('show');
-        }
-      });
-
-      if (!valid) return;
-
-      const submitBtn = document.getElementById('contactSubmitBtn');
-      const submitLabel = document.getElementById('contactSubmitLabel');
-      if (submitBtn && submitLabel) {
-        const originalLabel = submitLabel.innerHTML;
-        submitBtn.classList.add('is-loading');
-        submitBtn.disabled = true;
-        submitLabel.innerHTML = '<span class="btn-spinner"></span>Sending...';
-
-        setTimeout(() => {
-          submitBtn.classList.remove('is-loading');
-          submitBtn.classList.add('is-success');
-          submitLabel.innerHTML = '<i class="fa-solid fa-check"></i> Sent!';
-          document.getElementById('contactSuccess')?.classList.add('show');
-          contactForm.reset();
-
-          setTimeout(() => {
-            document.getElementById('contactSuccess')?.classList.remove('show');
-            submitBtn.classList.remove('is-success');
-            submitBtn.disabled = false;
-            submitLabel.innerHTML = originalLabel;
-          }, 3000);
-        }, 700);
-      } else {
-        document.getElementById('contactSuccess')?.classList.add('show');
-        contactForm.reset();
-        setTimeout(() => document.getElementById('contactSuccess')?.classList.remove('show'), 5000);
+    const status = document.getElementById('contactStatus');
+    contactForm.addEventListener('input', () => { status.textContent = ''; });
+    contactForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const button = document.getElementById('contactSubmitBtn');
+      if (button.disabled) return;
+      button.disabled = true;
+      status.textContent = 'Submitting inquiry…';
+      const [name, email, message] = [...contactForm.querySelectorAll('.form-control')].map(field => field.value.trim());
+      try {
+        const result = await apiRequest('/contact', { method: 'POST', body: JSON.stringify({ name, email, message }) });
+        if (!result.success) throw new Error('Please try again.');
+        status.textContent = 'Your inquiry was accepted by the mail server.';
+      } catch (error) {
+        status.textContent = error.message;
+      } finally {
+        button.disabled = false;
       }
     });
-
-    contactForm.querySelectorAll('.form-control').forEach((field) => {
-      field.addEventListener('animationend', () => field.classList.remove('shake'));
+    document.getElementById('copyInquiry').addEventListener('click', async event => {
+      event.preventDefault();
+      const fields = [...contactForm.querySelectorAll('.form-control')];
+      const empty = fields.find(field => !field.value.trim());
+      if (empty) {
+        empty.focus();
+        status.textContent = 'Please complete all fields.';
+        return;
+      }
+      const inquiry = fields.map(field => field.value.trim()).join('\n');
+      try {
+        await navigator.clipboard.writeText(inquiry);
+        status.textContent = 'Copied. Paste your inquiry into your messaging app to send it.';
+      } catch {
+        status.textContent = 'Copy this message manually: ' + inquiry;
+      }
     });
   }
 
@@ -457,6 +443,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       const input = btn.previousElementSibling;
       const icon = btn.querySelector('i');
+      btn.setAttribute('aria-pressed', String(input.type === 'password'));
       if (input.type === 'password') {
         input.type = 'text';
         icon.classList.replace('fa-eye', 'fa-eye-slash');
@@ -500,7 +487,7 @@ function initials(name) {
 }
 
 function calcBmi(heightCm, weightKg) {
-  if (!heightCm || !weightKg || heightCm <= 0) return 0;
+  if (!(heightCm > 0 && weightKg > 0) || !Number.isFinite(Number(heightCm)) || !Number.isFinite(Number(weightKg))) return 0;
   const m = heightCm / 100;
   return +(weightKg / (m * m)).toFixed(1);
 }
@@ -562,25 +549,16 @@ function animateCountUp(el, target, { decimals = 0, duration = 700, suffix = '' 
   requestAnimationFrame(tick);
 }
 
-// Quick Demo Login helper for 1-click reviewer experience
-async function quickDemoLogin(role) {
-  const credentials = {
-    admin: { email: 'admin@gym.com', password: 'Admin@123' },
-    trainer: { email: 'trainer@gym.com', password: 'Trainer@123' },
-    member: { email: 'member@gym.com', password: 'Member@123' },
-  };
-
-  const creds = credentials[role];
-  if (!creds) return;
-
-  const emailField = document.getElementById('email');
-  const passField = document.getElementById('password');
-  if (emailField && passField) {
-    emailField.value = creds.email;
-    passField.value = creds.password;
-    const form = document.getElementById('loginForm');
-    if (form) {
-      form.dispatchEvent(new Event('submit', { cancelable: true }));
-    }
-  }
-}
+// Carry only a recognized plan name, never a price or payment instruction.
+const requestedPlan = new URLSearchParams(location.search).get('plan');
+const selectedPlan = ['Basic', 'Standard', 'Premium', 'Elite'].includes(requestedPlan) ? requestedPlan : null;
+const memberDestination = selectedPlan ? 'dashboard.html?plan=' + selectedPlan : 'dashboard.html';
+document.addEventListener('DOMContentLoaded', () => {
+  const header = document.querySelector('.auth-card-head');
+  if (!header || !selectedPlan) return;
+  const summary = document.createElement('p');
+  summary.className = 'plan-summary';
+  summary.textContent = selectedPlan + ' selected · Review in checkout';
+  header.appendChild(summary);
+  document.querySelector('.auth-footer a').search = '?plan=' + selectedPlan;
+});

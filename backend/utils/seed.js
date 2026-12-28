@@ -19,6 +19,12 @@ const Progress = require('../models/Progress');
 const { PLAN_CATALOG } = require('../config/planCatalog');
 
 const seed = async () => {
+  if (process.env.NODE_ENV === 'production') throw new Error('Seed only a development database');
+  for (const role of ['ADMIN', 'TRAINER', 'MEMBER']) {
+    if (!process.env['SEED_' + role + '_PASSWORD'] || process.env['SEED_' + role + '_PASSWORD'].length < 12) {
+      throw new Error('Set unique SEED_ADMIN_PASSWORD, SEED_TRAINER_PASSWORD and SEED_MEMBER_PASSWORD values of at least 12 characters');
+    }
+  }
   await connectDB();
   console.log('⚡ Connected to MongoDB for seeding...');
 
@@ -29,11 +35,11 @@ const seed = async () => {
     admin = await User.create({
       name: 'Alexander Cross',
       email: adminEmail,
-      password: 'Admin@123',
+      password: process.env.SEED_ADMIN_PASSWORD,
       role: 'admin',
       phone: '9999999999',
     });
-    console.log(`✓ Admin created -> email: ${adminEmail} | password: Admin@123`);
+    console.log(`✓ Admin created -> email: ${adminEmail}`);
   } else {
     console.log('✓ Admin already exists.');
   }
@@ -45,11 +51,11 @@ const seed = async () => {
     trainer = await User.create({
       name: 'Marcus Vance',
       email: trainerEmail,
-      password: 'Trainer@123',
+      password: process.env.SEED_TRAINER_PASSWORD,
       role: 'trainer',
       phone: '7777777777',
     });
-    console.log(`✓ Trainer created -> email: ${trainerEmail} | password: Trainer@123`);
+    console.log(`✓ Trainer created -> email: ${trainerEmail}`);
   } else {
     console.log('✓ Trainer already exists.');
   }
@@ -61,7 +67,7 @@ const seed = async () => {
     member = await User.create({
       name: 'Liam Sterling',
       email: memberEmail,
-      password: 'Member@123',
+      password: process.env.SEED_MEMBER_PASSWORD,
       role: 'member',
       phone: '8888888888',
       age: 26,
@@ -72,7 +78,7 @@ const seed = async () => {
       fitnessGoal: 'muscle-gain',
       trainer: trainer._id,
     });
-    console.log(`✓ Demo Member created -> email: ${memberEmail} | password: Member@123`);
+    console.log(`✓ Demo Member created -> email: ${memberEmail}`);
   } else {
     member.height = 180;
     member.weight = 78;
@@ -295,12 +301,6 @@ const seed = async () => {
   console.log('\n=============================================');
   console.log('🚀 IRON PULSE SEEDING COMPLETE & VERIFIED');
   console.log('=============================================');
-  console.log('Demo Credentials:');
-  console.log('👤 Admin:   admin@gym.com   / Admin@123');
-  console.log('🏋️ Trainer: trainer@gym.com / Trainer@123');
-  console.log('💪 Member:  member@gym.com  / Member@123');
-  console.log('=============================================\n');
-
   await mongoose.connection.close();
   process.exit(0);
 };

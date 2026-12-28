@@ -51,7 +51,7 @@ const GOAL_ADJUSTMENTS = {
 const calculateBMI = (weightKg, heightCm) => {
   const heightM = heightCm / 100;
 
-  if (!heightM || !weightKg) {
+  if (!(heightM > 0 && weightKg > 0) || !Number.isFinite(heightM) || !Number.isFinite(Number(weightKg))) {
     return null;
   }
 

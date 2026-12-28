@@ -89,19 +89,13 @@ app.use(
     origin: (origin, callback) => {
       // Allow requests with no origin (like mobile apps, curl, or same-origin)
       if (!origin) return callback(null, true);
-      const allowedOrigins = [
-        process.env.CLIENT_URL,
-        'http://127.0.0.1:5500',
-        'http://localhost:5500',
-        'http://127.0.0.1:5000',
-        'http://localhost:5000',
-        'http://127.0.0.1:3000',
-        'http://localhost:3000',
-      ].filter(Boolean);
-      if (allowedOrigins.includes(origin) || origin.startsWith('http://127.0.0.1:') || origin.startsWith('http://localhost:')) {
-        return callback(null, true);
+      const allowed = [process.env.CLIENT_URL, process.env.RENDER_EXTERNAL_URL];
+      if (process.env.NODE_ENV !== 'production') {
+        for (const host of ['localhost', '127.0.0.1']) {
+          for (const port of [3000, 5000, 5500]) allowed.push('http://' + host + ':' + port);
+        }
       }
-      return callback(null, true);
+      return callback(null, allowed.some(url => url && url.replace(/\/$/, '') === origin));
     },
     credentials: true,
   })
@@ -194,6 +188,7 @@ app.get('/api/health', (req, res) => {
 // =====================================================
 
 app.use('/api/auth', authLimiter, authRoutes);
+app.use('/api', require('./routes/emailRoutes'));
 app.use('/api/users', userRoutes);
 app.use('/api/membership', membershipRoutes);
 app.use('/api/attendance', attendanceRoutes);

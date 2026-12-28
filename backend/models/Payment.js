@@ -28,4 +28,6 @@ const paymentSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+paymentSchema.index({ user: 1, createdAt: -1 });
+
 module.exports = mongoose.model('Payment', paymentSchema);

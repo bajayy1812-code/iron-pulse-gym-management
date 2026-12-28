@@ -227,6 +227,7 @@
     }
   }
 </style>
+<link rel="stylesheet" href="css/account.css" />
 </head>
 <body>
 
@@ -235,7 +236,7 @@
   <div class="preloader-bar"><span id="preloaderFill"></span></div>
 </div>
 
-<div class="toast-container" id="toastContainer"></div>
+<div class="toast-container" id="toastContainer" role="status"></div>
 
 <div class="auth-page">
   <!-- LEFT: BRAND VALUE PROPOSITION -->
@@ -245,9 +246,8 @@
     </div>
 
     <div class="brand-hero">
-      <div class="eyebrow">Start Your Journey Today</div>
-      <h1>JOIN THE ELITE FITNESS NETWORK</h1>
-      <p>Transform your training with intelligent biometrics tracking, custom coach-assigned programs, and seamless membership management.</p>
+      <div class="eyebrow">Iron Pulse · Chennai</div>
+      <h1>Your training.<br><em>One place.</em></h1>
 
       <div class="perks-list">
         <div class="perk-item">
@@ -281,25 +281,26 @@
     <div class="auth-card-inner glass-card">
       <div class="auth-card-head">
         <h2>Create Account</h2>
-        <p>Enter your information to set up your member portal.</p>
+        <p>Set up your member profile. Phone and age are optional.</p>
       </div>
 
       <form id="registerForm" novalidate>
+          <p class="request-error" role="alert"></p>
         <div class="form-group">
           <label for="name">Full Name</label>
-          <input type="text" id="name" class="form-control" placeholder="e.g. Marcus Vance" required />
+          <input type="text" id="name" autocomplete="name" maxlength="60" class="form-control" placeholder="e.g. Marcus Vance" required />
           <span class="form-error" id="nameError">Full name must be at least 2 characters.</span>
         </div>
 
         <div class="form-row">
           <div class="form-group">
             <label for="email">Email Address</label>
-            <input type="email" id="email" class="form-control" placeholder="name@example.com" required />
+            <input type="email" id="email" autocomplete="email" class="form-control" placeholder="name@example.com" required />
             <span class="form-error" id="emailError">Please enter a valid email address.</span>
           </div>
           <div class="form-group">
             <label for="phone">Phone Number</label>
-            <input type="tel" id="phone" class="form-control" placeholder="+91 98765 43210" />
+            <input type="tel" id="phone" autocomplete="tel" class="form-control" placeholder="+91 98765 43210" />
           </div>
         </div>
 
@@ -307,13 +308,14 @@
           <div class="form-group">
             <label for="age">Age</label>
             <input type="number" id="age" class="form-control" placeholder="25" min="10" max="100" />
+            <span class="form-error" id="ageError">Enter a whole number from 10 to 100.</span>
           </div>
           <div class="form-group">
             <label for="gender">Gender</label>
             <select id="gender" class="form-control">
               <option value="male">Male</option>
               <option value="female">Female</option>
-              <option value="other">Other</option>
+              <option value="other" selected>Other / Prefer not to say</option>
             </select>
           </div>
         </div>
@@ -335,13 +337,17 @@
 
         <div class="form-group">
           <label for="confirmPassword">Confirm Password</label>
-          <input type="password" id="confirmPassword" class="form-control" placeholder="Re-enter your password" required autocomplete="new-password" />
+          <div class="password-field">
+            <input type="password" id="confirmPassword" class="form-control" placeholder="Re-enter your password" required autocomplete="new-password" />
+            <button type="button" class="password-toggle" aria-label="Toggle confirmation visibility"><i class="fa-solid fa-eye"></i></button>
+          </div>
           <span class="form-error" id="confirmError">Passwords do not match.</span>
         </div>
 
+        <span class="form-error" id="termsError">Accept the terms to continue.</span>
         <div class="terms-box">
           <input type="checkbox" id="terms" required />
-          <label for="terms">I agree to the Iron Pulse Membership Terms, Privacy Policy, and Gym Rules.</label>
+          <label for="terms">I agree to the <a href="policies.html" target="_blank" rel="noopener">membership terms, privacy notice and gym rules</a>.</label>
         </div>
 
         <button type="submit" class="btn btn-primary btn-block" id="registerBtn">

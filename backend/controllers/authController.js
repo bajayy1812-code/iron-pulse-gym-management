@@ -21,7 +21,7 @@ const registerUser = asyncHandler(async (req, res) => {
   }
 
   const user = await User.create({ name, email, password, phone, age, gender });
-  const token = generateToken(user._id);
+  const token = generateToken(user._id, user.sessionVersion);
 
   res.cookie('token', token, cookieOptions);
 
@@ -45,12 +45,14 @@ const loginUser = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
 
   const user = await User.findOne({ email }).select('+password');
-  if (!user || !(await user.matchPassword(password))) {
+  if (!user || user.isActive === false || !(await user.matchPassword(password))) {
     return res.status(401).json({ success: false, message: 'Invalid email or password' });
   }
 
-  const token = generateToken(user._id);
-  res.cookie('token', token, cookieOptions);
+  const token = generateToken(user._id, user.sessionVersion);
+  const options = { ...cookieOptions };
+  if (req.body.rememberMe === false) delete options.maxAge;
+  res.cookie('token', token, options);
 
   res.status(200).json({
     success: true,

@@ -23,6 +23,7 @@ const PLAN_CATALOG = {
 };
 
 const getPlanPrice = (planName, durationMonths = 1) => {
+  if (typeof planName !== 'string' || !Object.hasOwn(PLAN_CATALOG, planName)) return null;
   const plan = PLAN_CATALOG[planName];
   if (!plan) return null;
   return plan.monthlyPrice * durationMonths;

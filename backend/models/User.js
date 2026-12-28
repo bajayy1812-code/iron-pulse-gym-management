@@ -39,6 +39,9 @@ const userSchema = new mongoose.Schema(
     height: { type: Number, default: 0 }, // cm
     weight: { type: Number, default: 0 }, // kg
     profileImage: { type: String, default: '' },
+    resetDigest: { type: String, select: false },
+    resetUntil: { type: Date, select: false },
+    sessionVersion: { type: Number, default: 0 },
     isActive: { type: Boolean, default: true },
     joinDate: { type: Date, default: Date.now },
     // For members: the trainer assigned to them (set by an admin).

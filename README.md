@@ -67,7 +67,8 @@ Configure your `.env` file (pre-configured with local defaults):
 PORT=5000
 NODE_ENV=development
 MONGO_URI=mongodb://127.0.0.1:27017/gym_management
-JWT_SECRET=iron_pulse_super_secret_jwt_key_2026_dev_prod_auth
+# Set a private random secret in the server environment before starting
+JWT_SECRET=
 JWT_EXPIRE=7d
 JWT_COOKIE_EXPIRE=7
 CLIENT_URL=http://127.0.0.1:5500
@@ -89,13 +90,9 @@ npm start     # for standard node server
 
 ---
 
-### 3.2 Demo Credentials (1-Click Login Available on Login Screen)
+### 3.2 Development accounts
 
-| Role | Email | Password | Access Capabilities |
-|---|---|---|---|
-| **Admin** | `admin@gym.com` | `Admin@123` | Executive analytics, member directory, subscription issue, program builder |
-| **Trainer** | `trainer@gym.com` | `Trainer@123` | Assigned member management, workout & diet program design |
-| **Member** | `member@gym.com` | `Member@123` | Biometric telemetry, TDEE calculator, progress logging, checkout |
+On a separate development database only, set SEED_ADMIN_PASSWORD, SEED_TRAINER_PASSWORD and SEED_MEMBER_PASSWORD to unique private values before seeding. Never seed production. Rotate previously published credentials and JWT secrets separately.
 
 ---
 
@@ -156,3 +153,13 @@ npm start     # for standard node server
 ---
 
 © 2026 Iron Pulse Systems. Engineered for portfolio-quality commercial presentation.
+
+## Release checks
+
+Use Node 20 or newer. From backend run npm ci and npm test. The regression suite uses fixtures and does not connect to MongoDB. Do not run the seed command against existing data.
+
+Set JWT_SECRET privately. Rotate previously published keys and demo passwords separately. Key rotation signs out existing sessions. Set CLIENT_URL to the exact frontend origin for split hosting. Render's RENDER_EXTERNAL_URL is also allowed.
+
+To enable mail set SMTP_URL (private authenticated SMTP connection URL), MAIL_FROM (verified sender), CONTACT_EMAIL (studio inbox), and PUBLIC_URL (HTTPS frontend origin). Test delivery with an account you control. Without configuration the forms report unavailability. Check proxy and rate-limit settings before deployment.
+
+Verify contact details, hours, social addresses, membership terms and privacy language with the studio. Checkout is still a simulation that writes membership and payment records. Use a staging database to test it, and verify attendance, workout, diet and administration workflows there before deploying. No real payment processor is configured.

@@ -11,7 +11,7 @@ const getPayments = asyncHandler(async (req, res) => {
   const payments = await Payment.find(filter)
     .populate('user', 'name email')
     .populate('membership', 'plan')
-    .sort({ createdAt: -1 });
+    .sort({ createdAt: -1 }).lean();
 
   res.status(200).json({ success: true, count: payments.length, payments });
 });

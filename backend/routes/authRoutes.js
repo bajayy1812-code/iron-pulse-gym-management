@@ -9,7 +9,8 @@ const router = express.Router();
 router.post(
   '/register',
   [
-    body('name').trim().notEmpty().withMessage('Name is required'),
+    body('name').trim().isLength({ min: 2, max: 60 }).withMessage('Use 2 to 60 characters for your name'),
+    body('age').optional().isInt({ min: 10, max: 100 }).withMessage('Enter a whole age from 10 to 100'),
     body('email').isEmail().withMessage('Valid email is required'),
     body('password').isLength({ min: 6 }).withMessage('Password must be at least 6 characters'),
   ],
@@ -27,7 +28,7 @@ router.post(
   loginUser
 );
 
-router.post('/logout', protect, logoutUser);
+router.post('/logout', logoutUser);
 router.get('/me', protect, getMe);
 
 module.exports = router;

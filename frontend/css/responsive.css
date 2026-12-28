@@ -98,3 +98,57 @@
 
   .toolbar { flex-direction: column; align-items: stretch; }
 }
+
+:root {--text-muted:#9caec0;--text-secondary:#bcc8d4;--danger:#ff8192;--volt-glow:rgba(200,255,61,.09)}
+:focus-visible {outline:3px solid var(--volt);outline-offset:4px}
+.btn:disabled {opacity:.7;cursor:wait}
+section[id]:not(.dash-section) {scroll-margin-top:78px;padding-block:clamp(44px,6vw,86px)}
+.hero-bg-glow,.pulse-dot {display:none}
+.hero-title,.btn-primary,.plan-card.featured {text-shadow:none;box-shadow:none}
+.hero-title {overflow-wrap:anywhere}
+.hero-copy,.form-group,.bmi-widget-card>* {min-width:0}
+.trainer-photo img {filter:grayscale(1);object-position:50% 32%}
+.section-head.center {margin-inline:auto}
+#contactStatus {white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px}
+.info-list li {display:grid;gap:2px;margin-block:14px}
+.info-list span {color:var(--text-muted)}
+.info-list a {color:var(--volt)}
+.nav-links {gap:clamp(12px,1.6vw,26px)}
+.nav-toggle {z-index:2;position:relative;padding:10px}
+.nav-toggle.active span:first-child {transform:translateY(7px) rotate(45deg)}
+.nav-toggle.active span:nth-child(2) {opacity:0}
+.nav-toggle.active span:last-child {transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:1100px){
+  .nav-toggle {display:flex}
+  .nav-links {display:none}
+  .nav-links.mobile-open {display:flex;position:absolute;inset:100% 0 auto;width:100%;max-width:none;height:auto;max-height:75dvh;overflow:auto;flex-direction:column;background:var(--bg-surface);gap:0;padding:12px 24px 24px;align-items:stretch}
+  .nav-links.mobile-open a {display:block;padding:12px}
+  .nav-indicator {display:none}
+  .nav-actions .btn-outline {display:inline-flex}
+}
+@media(max-width:850px){
+  .bmi-widget-card,.testimonial-grid {grid-template-columns:minmax(0,1fr);gap:24px}
+  .bmi-widget-card {padding:22px}
+  .hero-visual {width:100%}
+}
+@media(max-width:580px){
+  .nav-inner .logo {font-size:1rem;gap:4px;letter-spacing:0}
+  .nav-actions {gap:5px}
+  .nav-actions .btn {padding:10px;font-size:.8rem;letter-spacing:0}
+  .nav-toggle {padding:8px}
+  .hero-title {font-size:clamp(2rem,9vw,3rem)}
+  .hero-stats {gap:16px}
+  .pulse-tag {display:none}
+  .bmi-widget-card>div:last-child {padding:15px!important}
+  .bmi-widget-card h2 {font-size:1.7rem!important}
+  .form-row {row-gap:0}
+  .toast-container {left:12px;right:12px}
+  .toast {min-width:0;max-width:100%}
+}
+
+@media(max-width:365px){
+  .nav-inner.container {padding-inline:10px}
+  .nav-inner .logo {font-size:.84rem}
+  .nav-actions .btn {padding:9px 7px}
+}
+#copyInquiry,#recoverBtn,#recoveryValue {margin-top:12px}

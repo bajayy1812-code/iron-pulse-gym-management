@@ -25,9 +25,16 @@ document.addEventListener('DOMContentLoaded', () => {
   initProgressForm();
   initCheckout();
 
-  // Load initial telemetry
-  loadOverview();
-  loadProfile();
+  if (selectedPlan) {
+    document.querySelector('[data-target="membership"]').click();
+    openCheckoutModal(selectedPlan);
+    history.replaceState(null, '', location.pathname);
+  }
+  // Load initial data
+  const active = apiRequest('/membership?status=active');
+  active.catch(() => {}); // Both consumers await this after loading their other data.
+  loadOverview(active);
+  loadProfile(active);
 });
 
 // ---------- Sidebar Navigation ----------
@@ -56,7 +63,7 @@ function initLogout() {
 
 // ---------- Section Routing ----------
 const sectionTitles = {
-  overview: ['Overview', 'Your live athletic telemetry and training snapshot.'],
+  overview: ['Overview', 'Your live athletic data and training snapshot.'],
   profile: ['My Profile', 'Manage biometrics and account parameters.'],
   membership: ['Membership', 'Active billing plan, perks, and renewal.'],
   fitness: ['TDEE & Macros', 'Science-based metabolic & nutritional calculations.'],
@@ -122,7 +129,7 @@ function initCheckIn() {
 }
 
 // ---------- Overview Section ----------
-async function loadOverview() {
+async function loadOverview(activeRequest) {
   try {
     const { records } = await apiRequest('/attendance?limit=30');
     animateCountUp(document.getElementById('statAttendance'), records.length);
@@ -153,7 +160,7 @@ async function loadOverview() {
 
   // Load membership info
   try {
-    const { memberships } = await apiRequest('/membership?status=active');
+    const { memberships } = await (activeRequest || apiRequest('/membership?status=active'));
     const active = memberships[0];
     const statMs = document.getElementById('statMembership');
     const miniCard = document.getElementById('membershipMiniCard');
@@ -251,7 +258,7 @@ function renderAttendanceChart(records) {
 }
 
 // ---------- Profile Section ----------
-async function loadProfile() {
+async function loadProfile(activeRequest) {
   try {
     const { user } = await apiRequest('/users/profile');
     document.getElementById('profileName').textContent = user.name;
@@ -281,7 +288,7 @@ async function loadProfile() {
 
     // Try to load active tier tag
     try {
-      const { memberships } = await apiRequest('/membership?status=active');
+      const { memberships } = await (activeRequest || apiRequest('/membership?status=active'));
       const active = memberships[0];
       const tierEl = document.getElementById('profileTierTag');
       if (tierEl) {
@@ -418,9 +425,7 @@ function initCheckout() {
     const plan = planSelect.value;
     const months = Number(durationSelect.value);
     const base = PLAN_PRICES[plan] || 999;
-    let total = base * months;
-    if (months === 6) total = Math.round(total * 0.9);
-    if (months === 12) total = Math.round(total * 0.8);
+    const total = base * months;
     totalAmountEl.textContent = formatCurrency(total);
   }
 
@@ -437,8 +442,9 @@ function initCheckout() {
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = document.getElementById('coConfirmBtn');
+    if (btn.disabled) return;
     btn.disabled = true;
-    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing Authorization...';
+    btn.textContent = 'Processing simulation…';
 
     try {
       // Step 1: Create pending checkout
@@ -452,13 +458,13 @@ function initCheckout() {
       });
 
       // Step 2: Confirm sandbox payment
-      if (checkoutData.payment?._id) {
-        await apiRequest(`/payment/${checkoutData.payment._id}/confirm`, {
-          method: 'POST',
-        });
+      const expected = PLAN_PRICES[planSelect.value] * Number(durationSelect.value);
+      if (!checkoutData.payment?._id || checkoutData.payment.amount !== expected) {
+        throw new Error('Payment details changed. Refresh and review the total.');
       }
-
-      showToast('Membership activated! Payment authorized successfully! 🎉', 'success');
+      const result = await apiRequest('/payment/' + checkoutData.payment._id + '/confirm', { method: 'POST' });
+      if (!result.success) throw new Error('Payment was not confirmed.');
+      showToast('Membership activated in simulation. No money was charged.', 'success');
       modal.classList.remove('open');
       loadMembership();
       loadOverview();
@@ -466,7 +472,7 @@ function initCheckout() {
       showToast(err.message, 'error');
     } finally {
       btn.disabled = false;
-      btn.innerHTML = '<i class="fa-solid fa-lock"></i> Authorize & Activate Membership';
+      btn.innerHTML = '<i class="fa-solid fa-lock"></i> Simulate payment and activate';
     }
   });
 }

@@ -5,7 +5,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   if (Auth.isLoggedIn()) {
     const user = Auth.getUser();
-    window.location.href = user?.role === 'admin' ? 'admin.html' : 'dashboard.html';
+    window.location.href = user?.role === 'admin' ? 'admin.html' : memberDestination;
     return;
   }
 
@@ -38,8 +38,23 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  const requestError = form.querySelector('.request-error');
+  const fields = [...form.querySelectorAll('.form-error')].map(error => {
+    const input = document.getElementById(error.id === 'confirmError' ? 'confirmPassword' : error.id.replace('Error', ''));
+    input.setAttribute('aria-describedby', error.id);
+    input.addEventListener('input', () => {
+      error.classList.remove('show');
+      input.removeAttribute('aria-invalid');
+      requestError.textContent = '';
+    });
+    return { input, error };
+  });
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (registerBtn.disabled) return;
+    requestError.textContent = '';
+    const label = registerBtnText.innerHTML;
     let valid = true;
 
     const setError = (id, condition) => {
@@ -57,12 +72,14 @@ document.addEventListener('DOMContentLoaded', () => {
     setError('passwordError', passwordInput.value.length < 6);
     setError('confirmError', confirmInput.value !== passwordInput.value || !confirmInput.value);
 
-    if (!termsInput.checked) {
-      showToast('Please accept the Terms of Service to continue.', 'error');
-      valid = false;
-    }
+    setError('ageError', !ageInput.validity.valid);
+    setError('termsError', !termsInput.checked);
 
-    if (!valid) return;
+    fields.forEach(({input, error}) => input.setAttribute('aria-invalid', String(error.classList.contains('show'))));
+    if (!valid) {
+      form.querySelector('[aria-invalid="true"]')?.focus();
+      return;
+    }
 
     registerBtn.disabled = true;
     registerBtnText.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Creating account...';
@@ -84,12 +101,13 @@ document.addEventListener('DOMContentLoaded', () => {
       showToast('Account created! Redirecting to your dashboard...', 'success');
 
       setTimeout(() => {
-        window.location.href = data.user.role === 'admin' ? 'admin.html' : 'dashboard.html';
+        window.location.href = data.user.role === 'admin' ? 'admin.html' : memberDestination;
       }, 600);
     } catch (err) {
-      showToast(err.message, 'error');
+      requestError.textContent = err.message;
+      requestError.scrollIntoView({block: 'nearest'});
       registerBtn.disabled = false;
-      registerBtnText.textContent = 'Create Account';
+      registerBtnText.innerHTML = label;
     }
   });
 });

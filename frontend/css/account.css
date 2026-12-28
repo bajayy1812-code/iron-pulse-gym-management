@@ -1,0 +1,38 @@
+﻿.auth-page {grid-template-columns:1fr 1.1fr;color-scheme:dark}
+.auth-brand-side {
+  padding:clamp(36px,5vw,86px);
+  background:linear-gradient(175deg,#070c12a8,#070c12eb 58%,#070c12),url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1000&q=80") center/cover;
+}
+.auth-brand-side::before {display:none}
+.brand-hero {padding:42px 0}
+.brand-hero h1 {font-size:clamp(48px,6vw,100px);text-transform:uppercase;line-height:1;margin-bottom:30px}
+.brand-hero em,.terms-box a,.auth-card-head .plan-summary,#forgotModal a {color:var(--volt);font-style:normal}
+.brand-hero p,.auth-card-head p {color:#bac5cf;line-height:1.55}
+.auth-form-side {padding:32px clamp(24px,4vw,80px);background:#0b1016;align-items:center}
+.auth-card-inner.glass-card {max-width:500px;padding:0;background:none;border:none;box-shadow:none;backdrop-filter:none}
+.back-link {position:static;width:100%;max-width:500px;margin-bottom:26px}
+.auth-card-head h2 {font:700 2rem/1.15 Outfit,Arial,sans-serif;letter-spacing:-.03em}
+.auth-card-head {margin-bottom:20px}
+.auth-card-head .plan-summary {margin-top:12px;border-left:3px solid;padding-left:12px}
+.auth-page .form-group {margin-bottom:15px;min-width:0}
+.auth-page .form-control {min-height:46px;padding:11px 13px;border:1px solid #39434e;background:#131b24;font-size:16px}
+.auth-page .form-control:focus {border-color:var(--volt)}
+.auth-page .password-field input {padding-right:50px}
+.password-toggle {width:44px;height:44px;right:2px}
+.password-toggle i:empty::after {content:"";display:inline-block;width:12px;height:12px;border:2px solid;border-radius:50%}
+.password-toggle[aria-pressed=true] {color:var(--volt)}
+.terms-box input,.remember-box input {width:17px;height:17px;flex:none}
+.terms-box a {text-decoration:underline}
+.request-error:not(:empty) {background:#40212b;color:#ffcbd4;padding:14px;border-radius:10px;margin-bottom:16px}
+.auth-page [aria-invalid=true] {border-color:#ff8192}
+.auth-meta-row {flex-wrap:wrap;gap:12px}
+#forgotModal {margin:auto;padding:30px;background:#141c25;border:1px solid #39434e;border-radius:18px;color:white;width:min(92vw,430px)}
+#forgotModal::backdrop {background:#000a}
+#forgotModal p,#forgotModal form {margin-top:16px}
+@media(max-width:992px){
+  .auth-page {grid-template-columns:minmax(0,1fr)}
+  .auth-form-side {padding:26px 20px}
+  .auth-page .form-row {gap:0 14px}
+  .back-link::after {content:"IRON PULSE";margin-left:auto;color:var(--volt);font-weight:800}
+}
+@media(min-width:540px){.auth-page .form-row {grid-template-columns:repeat(2,minmax(0,1fr))}}

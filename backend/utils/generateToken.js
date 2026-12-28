@@ -5,8 +5,8 @@ const jwt = require('jsonwebtoken');
  * @param {string} id - Mongo ObjectId of the user
  * @returns {string} signed JWT
  */
-const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET, {
+const generateToken = (id, sessionVersion = 0) => {
+  return jwt.sign({ id, sessionVersion }, process.env.JWT_SECRET, {
     expiresIn: process.env.JWT_EXPIRE || '7d',
   });
 };

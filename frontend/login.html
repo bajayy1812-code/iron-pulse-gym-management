@@ -291,6 +291,7 @@
       }
     }
   </style>
+<link rel="stylesheet" href="css/account.css" />
 </head>
 
 <body>
@@ -300,7 +301,7 @@
     <div class="preloader-bar"><span id="preloaderFill"></span></div>
   </div>
 
-  <div class="toast-container" id="toastContainer"></div>
+  <div class="toast-container" id="toastContainer" role="status"></div>
 
   <div class="auth-page">
     <!-- LEFT: LUXURY BRAND PANEL -->
@@ -310,10 +311,9 @@
       </div>
 
       <div class="brand-hero">
-        <div class="eyebrow">Enterprise Gym Management</div>
-        <h1>UNLEASH YOUR HIGHEST POTENTIAL</h1>
-        <p>Seamlessly access your personalized training split, macro goals, attendance records, and body composition
-          analytics in one high-performance dashboard.</p>
+        <div class="eyebrow">Member portal</div>
+        <h1>Pick up where<br><em>you left off.</em></h1>
+        <p>Check today’s workout, review your nutrition goals and see how far you’ve come.</p>
 
         <div class="brand-stats-row">
           <div class="brand-stat-box">
@@ -349,6 +349,7 @@
         </div>
 
         <form id="loginForm" novalidate>
+          <p class="request-error" role="alert"></p>
           <div class="form-group">
             <label for="email">Email Address</label>
             <input type="email" id="email" class="form-control" placeholder="name@example.com" required
@@ -389,26 +390,17 @@
     </div>
   </div>
 
-  <!-- Forgot Password Modal -->
-  <div class="modal-overlay" id="forgotModal">
-    <div class="modal-box glass-card" style="max-width:440px;">
-      <div class="modal-head">
-        <h3>Reset Your Password</h3>
-        <button class="modal-close" id="closeForgotModal"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <p class="text-muted" style="font-size:0.88rem;margin-bottom:20px;line-height:1.5;">Enter the email associated
-        with your account, and we'll send verification instructions to reset your credentials.</p>
-      <div class="form-group">
-        <label for="resetEmail">Email Address</label>
-        <input type="email" id="resetEmail" class="form-control" placeholder="name@example.com" />
-      </div>
-      <div class="modal-actions" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;">
-        <button class="btn btn-outline btn-block" id="cancelForgot">Cancel</button>
-        <button class="btn btn-primary btn-block" id="sendResetLink">Send Link</button>
-      </div>
-    </div>
-  </div>
-
+  <dialog id="forgotModal" aria-labelledby="helpTitle">
+    <h2 id="helpTitle">Reset password</h2>
+    <form id="recovery">
+      <label id="recoveryLabel" for="recoveryValue">Account email</label>
+      <input id="recoveryValue" class="form-control" type="email" required autocomplete="email">
+      <button id="recoverBtn" class="btn btn-primary btn-block">Request reset link</button>
+    </form>
+    <p role="status" id="recoveryStatus"></p>
+    <p>Need help? Call the front desk.</p>
+    <form method="dialog"><button class="btn btn-outline btn-block">Close</button></form>
+  </dialog>
   <script src="js/script.js"></script>
   <script src="js/login.js"></script>
 </body>
