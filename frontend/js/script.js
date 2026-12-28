@@ -43,6 +43,8 @@ function escapeHtml(value) {
 // ---------- Toast Notifications ----------
 function showToast(message, type = 'default') {
   const container = document.getElementById('toastContainer');
+  container?.setAttribute('role', 'status');
+  container?.setAttribute('aria-live', 'polite');
   if (!container) return;
   const toast = document.createElement('div');
   toast.className = `toast ${type}`;
@@ -74,7 +76,8 @@ const Auth = {
     }
   },
   setSession(_token, user) {
-    localStorage.setItem('ip_user', JSON.stringify(user));
+    const { _id, name, email, role } = user || {};
+    localStorage.setItem('ip_user', JSON.stringify({ _id, name, email, role }));
   },
   clearSession() {
     localStorage.removeItem('ip_user');
@@ -120,7 +123,7 @@ async function apiRequest(endpoint, options = {}) {
       headers,
     });
   } catch (err) {
-    throw new Error('Cannot reach the server. Is the backend running on port 5000?');
+    throw new Error('Unable to connect. Please check your connection and try again.');
   }
 
   let data;
@@ -135,7 +138,7 @@ async function apiRequest(endpoint, options = {}) {
     // and bounce to login rather than leaving the page in a broken state.
     if (response.status === 401) {
       Auth.clearSession();
-      if (!location.pathname.endsWith('login.html') && !location.pathname.endsWith('index.html') && location.pathname !== '/') {
+      if (/(?:dashboard|admin)\.html$/.test(location.pathname)) {
         window.location.href = 'login.html';
       }
     }
@@ -149,19 +152,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  // ---------- Preloader ----------
-  const preloader = document.getElementById('preloader');
-  const preloaderFill = document.getElementById('preloaderFill');
-  if (preloader) {
-    requestAnimationFrame(() => {
-      if (preloaderFill) preloaderFill.style.width = '100%';
-    });
-    window.addEventListener('load', () => {
-      setTimeout(() => preloader.classList.add('hidden'), 350);
-    });
-    // Fallback in case 'load' already fired or takes too long
-    setTimeout(() => preloader.classList.add('hidden'), 2200);
-  }
+  // The document is usable immediately; no artificial full-page loading delay.
+  document.getElementById('preloader')?.classList.add('hidden');
 
   // ---------- Scroll Progress Bar ----------
   const scrollProgress = document.getElementById('scrollProgress');
@@ -188,11 +180,21 @@ document.addEventListener('DOMContentLoaded', () => {
     navToggle.addEventListener('click', () => {
       navLinks.classList.toggle('mobile-open');
       navToggle.classList.toggle('active');
+      navToggle.setAttribute('aria-expanded', String(navLinks.classList.contains('mobile-open')));
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navLinks.classList.contains('mobile-open')) {
+        navLinks.classList.remove('mobile-open');
+        navToggle.classList.remove('active');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.focus();
+      }
     });
     navLinks.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
         navLinks.classList.remove('mobile-open');
         navToggle.classList.remove('active');
+        navToggle.setAttribute('aria-expanded', 'false');
       });
     });
   }
@@ -233,28 +235,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const active = navAnchors.find((a) => a.classList.contains('active'));
     if (active) moveIndicatorTo(active);
   });
-
-  // ---------- Cursor Glow ----------
-  const cursorGlow = document.getElementById('cursorGlow');
-  if (cursorGlow && isFinePointer && !prefersReducedMotion) {
-    let cgX = window.innerWidth / 2;
-    let cgY = window.innerHeight / 2;
-    let cgTargetX = cgX;
-    let cgTargetY = cgY;
-    document.addEventListener('mousemove', (e) => {
-      cgTargetX = e.clientX;
-      cgTargetY = e.clientY;
-      cursorGlow.classList.add('active');
-    });
-    document.addEventListener('mouseleave', () => cursorGlow.classList.remove('active'));
-    function animateCursorGlow() {
-      cgX += (cgTargetX - cgX) * 0.12;
-      cgY += (cgTargetY - cgY) * 0.12;
-      cursorGlow.style.transform = `translate(${cgX}px, ${cgY}px)`;
-      requestAnimationFrame(animateCursorGlow);
-    }
-    animateCursorGlow();
-  }
 
   // ---------- Scroll Reveal ----------
   const revealEls = document.querySelectorAll('.reveal, .reveal-scale');
@@ -319,41 +299,6 @@ document.addEventListener('DOMContentLoaded', () => {
     return Math.round(value).toLocaleString('en-IN');
   }
 
-  // ---------- 3D Tilt Cards ----------
-  if (isFinePointer && !prefersReducedMotion) {
-    document.querySelectorAll('[data-tilt]').forEach((card) => {
-      const maxTilt = parseFloat(card.dataset.tiltMax) || 8;
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const px = (e.clientX - rect.left) / rect.width - 0.5;
-        const py = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transition = 'transform 0.05s linear';
-        card.style.transform = `perspective(900px) rotateX(${(-py * maxTilt).toFixed(2)}deg) rotateY(${(px * maxTilt).toFixed(2)}deg) translateY(-4px)`;
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transition = 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1)';
-        card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)';
-      });
-    });
-  }
-
-  // ---------- Magnetic Buttons ----------
-  if (isFinePointer && !prefersReducedMotion) {
-    document.querySelectorAll('.magnetic').forEach((btn) => {
-      btn.addEventListener('mousemove', (e) => {
-        const rect = btn.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
-        btn.style.transition = 'transform 0.08s linear';
-        btn.style.transform = `translate(${x * 0.18}px, ${y * 0.35}px)`;
-      });
-      btn.addEventListener('mouseleave', () => {
-        btn.style.transition = 'transform 0.4s cubic-bezier(0.25, 1, 0.5, 1)';
-        btn.style.transform = 'translate(0, 0)';
-      });
-    });
-  }
-
   // ---------- Back to Top ----------
   const backToTop = document.getElementById('backToTop');
   const backToTopRing = document.getElementById('backToTopRing');
@@ -371,23 +316,6 @@ document.addEventListener('DOMContentLoaded', () => {
       window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
     });
     updateBackToTop();
-  }
-
-  // ---------- Page Transition on Internal Navigation ----------
-  const pageTransition = document.getElementById('pageTransition');
-  if (pageTransition) {
-    document.querySelectorAll('a[href$=".html"]').forEach((link) => {
-      if (link.target === '_blank' || link.hasAttribute('download')) return;
-      link.addEventListener('click', (e) => {
-        const href = link.getAttribute('href');
-        if (!href || href.startsWith('http')) return;
-        e.preventDefault();
-        pageTransition.classList.add('active');
-        setTimeout(() => {
-          window.location.href = href;
-        }, 320);
-      });
-    });
   }
 
   // ---------- Contact Form (Landing Page) ----------
@@ -418,33 +346,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (!valid) return;
 
-      const submitBtn = document.getElementById('contactSubmitBtn');
-      const submitLabel = document.getElementById('contactSubmitLabel');
-      if (submitBtn && submitLabel) {
-        const originalLabel = submitLabel.innerHTML;
-        submitBtn.classList.add('is-loading');
-        submitBtn.disabled = true;
-        submitLabel.innerHTML = '<span class="btn-spinner"></span>Sending...';
-
-        setTimeout(() => {
-          submitBtn.classList.remove('is-loading');
-          submitBtn.classList.add('is-success');
-          submitLabel.innerHTML = '<i class="fa-solid fa-check"></i> Sent!';
-          document.getElementById('contactSuccess')?.classList.add('show');
-          contactForm.reset();
-
-          setTimeout(() => {
-            document.getElementById('contactSuccess')?.classList.remove('show');
-            submitBtn.classList.remove('is-success');
-            submitBtn.disabled = false;
-            submitLabel.innerHTML = originalLabel;
-          }, 3000);
-        }, 700);
-      } else {
-        document.getElementById('contactSuccess')?.classList.add('show');
-        contactForm.reset();
-        setTimeout(() => document.getElementById('contactSuccess')?.classList.remove('show'), 5000);
-      }
+      showToast('Preview validated. This demo does not deliver inquiries.', 'default');
     });
 
     contactForm.querySelectorAll('.form-control').forEach((field) => {
@@ -500,7 +402,7 @@ function initials(name) {
 }
 
 function calcBmi(heightCm, weightKg) {
-  if (!heightCm || !weightKg || heightCm <= 0) return 0;
+  if (!Number.isFinite(Number(heightCm)) || !Number.isFinite(Number(weightKg)) || heightCm <= 0 || weightKg <= 0) return 0;
   const m = heightCm / 100;
   return +(weightKg / (m * m)).toFixed(1);
 }
@@ -562,25 +464,27 @@ function animateCountUp(el, target, { decimals = 0, duration = 700, suffix = '' 
   requestAnimationFrame(tick);
 }
 
-// Quick Demo Login helper for 1-click reviewer experience
-async function quickDemoLogin(role) {
-  const credentials = {
-    admin: { email: 'admin@gym.com', password: 'Admin@123' },
-    trainer: { email: 'trainer@gym.com', password: 'Trainer@123' },
-    member: { email: 'member@gym.com', password: 'Member@123' },
-  };
 
-  const creds = credentials[role];
-  if (!creds) return;
-
-  const emailField = document.getElementById('email');
-  const passField = document.getElementById('password');
-  if (emailField && passField) {
-    emailField.value = creds.email;
-    passField.value = creds.password;
-    const form = document.getElementById('loginForm');
-    if (form) {
-      form.dispatchEvent(new Event('submit', { cancelable: true }));
-    }
+// Keep the selected plan through authentication without initiating payment.
+function selectedPlan() {
+  const plan = new URLSearchParams(window.location.search).get('plan');
+  return ['Basic', 'Standard', 'Premium', 'Elite'].includes(plan) ? plan : '';
+}
+function planDestination(path) {
+  const plan = selectedPlan();
+  return plan ? path + '?plan=' + encodeURIComponent(plan) : path;
+}
+function showPlanContext() {
+  const plan = selectedPlan();
+  if (!plan) return;
+  const head = document.querySelector('.auth-card-head');
+  if (head) {
+    const info = document.createElement('p');
+    info.className = 'selection-notice';
+    info.textContent = 'Selected membership: ' + plan + ' · Review pricing after sign-in.';
+    head.appendChild(info);
   }
+  document.querySelectorAll('.auth-footer a[href="login.html"], .auth-footer a[href="register.html"]').forEach(link => {
+    link.href = planDestination(link.getAttribute('href'));
+  });
 }

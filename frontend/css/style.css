@@ -911,3 +911,22 @@ section {
     scroll-behavior: auto !important;
   }
 }
+/* Professional interaction and accessibility refinements */
+:root { --text-muted: #9aa9ba; --text-secondary: #b6c2cf; }
+.preloader, .cursor-glow, .page-transition { display: none !important; }
+.btn-primary, .btn-primary:hover { box-shadow: none; }
+.hero-title .highlight { text-shadow: none; }
+.hero-bg-glow { opacity: .38; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--volt); outline-offset: 4px;
+}
+[aria-invalid="true"] { border-color: var(--danger) !important; }
+.inline-feedback { color: #ff8797; margin-top: 12px; font-size: .9rem; }
+.inline-feedback[hidden] { display: none; }
+.plan-badge { white-space: nowrap; letter-spacing: .6px; font-size: .7rem; }
+.plan-features li { align-items: flex-start; line-height: 1.55; }
+.plan-features li i { margin-top: .3em; }
+.selection-notice { padding: 12px 14px; background: var(--bg-elevated); border-left: 3px solid var(--volt); border-radius: 6px; color: var(--text-primary); margin-top: 16px; }
+#passwordStrengthLabel { font-size: .8rem; margin-top: 6px; }
+.terms-box a { color: var(--volt); text-decoration: underline; }
+.mobile-login { display: none; }

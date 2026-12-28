@@ -2,11 +2,15 @@
    IRON PULSE — Registration Page Logic
    ========================================================= */
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  showPlanContext();
   if (Auth.isLoggedIn()) {
-    const user = Auth.getUser();
-    window.location.href = user?.role === 'admin' ? 'admin.html' : 'dashboard.html';
-    return;
+    try {
+      const { user } = await apiRequest('/auth/me');
+      Auth.setSession(null, user);
+      window.location.href = user?.role === 'admin' ? 'admin.html' : planDestination('dashboard.html');
+      return;
+    } catch { Auth.clearSession(); }
   }
 
   const form = document.getElementById('registerForm');
@@ -33,6 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
     if (/[^A-Za-z0-9]/.test(val)) score++;
 
+    document.getElementById('passwordStrengthLabel').textContent = val ? ['Very weak', 'Weak', 'Fair', 'Good', 'Strong'][score] + ' password' : 'Use a long, unique password.';
     bars.forEach((bar, i) => {
       bar.style.background = i < score ? strengthColors[Math.max(score - 1, 0)] : 'var(--bg-elevated)';
     });
@@ -58,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setError('confirmError', confirmInput.value !== passwordInput.value || !confirmInput.value);
 
     if (!termsInput.checked) {
-      showToast('Please accept the Terms of Service to continue.', 'error');
+      showToast('Please acknowledge the demo and data notice.', 'error');
       valid = false;
     }
 
@@ -76,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
           password: passwordInput.value,
           phone: phoneInput.value.trim(),
           age: ageInput.value ? Number(ageInput.value) : undefined,
-          gender: genderInput.value,
+          gender: genderInput.value || undefined,
         }),
       });
 
@@ -84,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
       showToast('Account created! Redirecting to your dashboard...', 'success');
 
       setTimeout(() => {
-        window.location.href = data.user.role === 'admin' ? 'admin.html' : 'dashboard.html';
+        window.location.href = data.user.role === 'admin' ? 'admin.html' : planDestination('dashboard.html');
       }, 600);
     } catch (err) {
       showToast(err.message, 'error');

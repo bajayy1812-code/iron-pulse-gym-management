@@ -235,7 +235,7 @@
   <div class="preloader-bar"><span id="preloaderFill"></span></div>
 </div>
 
-<div class="toast-container" id="toastContainer"></div>
+<div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
 
 <div class="auth-page">
   <!-- LEFT: BRAND VALUE PROPOSITION -->
@@ -287,30 +287,31 @@
       <form id="registerForm" novalidate>
         <div class="form-group">
           <label for="name">Full Name</label>
-          <input type="text" id="name" class="form-control" placeholder="e.g. Marcus Vance" required />
+          <input type="text" id="name" autocomplete="name" maxlength="60" class="form-control" placeholder="e.g. Marcus Vance" required />
           <span class="form-error" id="nameError">Full name must be at least 2 characters.</span>
         </div>
 
         <div class="form-row">
           <div class="form-group">
             <label for="email">Email Address</label>
-            <input type="email" id="email" class="form-control" placeholder="name@example.com" required />
+            <input type="email" id="email" autocomplete="email" class="form-control" placeholder="name@example.com" required />
             <span class="form-error" id="emailError">Please enter a valid email address.</span>
           </div>
           <div class="form-group">
-            <label for="phone">Phone Number</label>
-            <input type="tel" id="phone" class="form-control" placeholder="+91 98765 43210" />
+            <label for="phone">Phone Number (optional)</label>
+            <input type="tel" id="phone" autocomplete="tel" maxlength="24" class="form-control" placeholder="+91 98765 43210" />
           </div>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="age">Age</label>
-            <input type="number" id="age" class="form-control" placeholder="25" min="10" max="100" />
+            <label for="age">Age (optional)</label>
+            <input type="number" id="age" inputmode="numeric" class="form-control" placeholder="25" min="10" max="100" />
           </div>
           <div class="form-group">
-            <label for="gender">Gender</label>
+            <label for="gender">Gender (optional)</label>
             <select id="gender" class="form-control">
+              <option value="" selected>Prefer not to specify</option>
               <option value="male">Male</option>
               <option value="female">Female</option>
               <option value="other">Other</option>
@@ -330,6 +331,7 @@
             <div class="strength-bar" id="bar3"></div>
             <div class="strength-bar" id="bar4"></div>
           </div>
+          <p id="passwordStrengthLabel" class="text-muted" aria-live="polite">Use a long, unique password.</p>
           <span class="form-error" id="passwordError">Password must be at least 6 characters.</span>
         </div>
 
@@ -341,7 +343,7 @@
 
         <div class="terms-box">
           <input type="checkbox" id="terms" required />
-          <label for="terms">I agree to the Iron Pulse Membership Terms, Privacy Policy, and Gym Rules.</label>
+          <label for="terms">I understand the <a href="demo-notice.html" target="_blank" rel="noopener">demo and data notice</a>.</label>
         </div>
 
         <button type="submit" class="btn btn-primary btn-block" id="registerBtn">

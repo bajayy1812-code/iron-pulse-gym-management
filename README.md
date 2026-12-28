@@ -1,6 +1,6 @@
 # IRON PULSE — Elite Gym Management & Telemetry Platform
 
-A full-stack (MERN-architecture) athletic performance and facility management platform featuring a futuristic dark-first UI, enterprise JWT authentication with httpOnly cookie security, a comprehensive Member Dashboard (profile biometrics, self-service membership checkout, TDEE & macro calculator, weight progression tracker, coach-assigned workout splits, nutrition plans, digital check-in stream, payment receipts), and an Executive Admin Console (real-time revenue & growth analytics, member directory with trainer assignments, subscription management, payment records, and program builders).
+A full-stack (MongoDB, Express, Node.js and vanilla JavaScript) athletic performance and facility management platform featuring a futuristic dark-first UI, enterprise JWT authentication with httpOnly cookie security, a comprehensive Member Dashboard (profile biometrics, self-service membership checkout, TDEE & macro calculator, weight progression tracker, coach-assigned workout splits, nutrition plans, digital check-in stream, payment receipts), and an Executive Admin Console (real-time revenue & growth analytics, member directory with trainer assignments, subscription management, payment records, and program builders).
 
 ---
 
@@ -19,7 +19,7 @@ A full-stack (MERN-architecture) athletic performance and facility management pl
 gym-membership-management/
 ├── frontend/
 │   ├── index.html          # Futuristic landing page + interactive biometrics widget
-│   ├── login.html          # Split-screen luxury login with 1-click demo access
+│   ├── login.html          # Split-screen luxury login with account login
 │   ├── register.html       # Split-screen registration + password strength meter
 │   ├── dashboard.html      # Member Portal (Overview, TDEE, Progress, Workouts, Diets, etc.)
 │   ├── admin.html          # Executive Admin Console (Analytics, Directory, Operations, Programs)
@@ -61,19 +61,19 @@ cd backend
 npm install
 ```
 
-Configure your `.env` file (pre-configured with local defaults):
+Create your local `.env` from `.env.example`. Never commit credentials:
 
 ```env
 PORT=5000
 NODE_ENV=development
 MONGO_URI=mongodb://127.0.0.1:27017/gym_management
-JWT_SECRET=iron_pulse_super_secret_jwt_key_2026_dev_prod_auth
+JWT_SECRET=replace_with_a_long_random_secret
 JWT_EXPIRE=7d
 JWT_COOKIE_EXPIRE=7
 CLIENT_URL=http://127.0.0.1:5500
 ```
 
-Seed the database with complete test accounts, active memberships, payments, attendance history, workouts, and diets:
+Use a separate disposable development database. Seeding can overwrite existing test data. Seed the database with complete test accounts, active memberships, payments, attendance history, workouts, and diets:
 
 ```bash
 npm run seed
@@ -89,7 +89,7 @@ npm start     # for standard node server
 
 ---
 
-### 3.2 Demo Credentials (1-Click Login Available on Login Screen)
+### 3.2 Demo Credentials (Local Seed Accounts Only)
 
 | Role | Email | Password | Access Capabilities |
 |---|---|---|---|
@@ -156,3 +156,15 @@ npm start     # for standard node server
 ---
 
 © 2026 Iron Pulse Systems. Engineered for portfolio-quality commercial presentation.
+
+## Demo limitations
+
+The public landing content is illustrative. Checkout is a sandbox only; no real funds are collected. Contact inquiries and password recovery are not connected to an email provider. Review and publish real membership terms and privacy documents before commercial use. Rotate any JWT secret previously published in this repository if it was ever used.
+
+## Live deployment
+
+[Iron Pulse demo](https://iron-pulse-gym-management.onrender.com/)
+
+## Frontend regression checks
+
+From the repository root, run `node --test tests/frontend-unit.cjs` (Node 18+). The optional browser smoke test uses Playwright: install it in a test environment, install its Chromium browser, serve `frontend/` at `http://127.0.0.1:8765`, then run `node tests/landing-smoke.cjs`. The smoke test mocks all API calls and must not target the live deployment.

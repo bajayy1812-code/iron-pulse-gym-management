@@ -300,7 +300,7 @@
     <div class="preloader-bar"><span id="preloaderFill"></span></div>
   </div>
 
-  <div class="toast-container" id="toastContainer"></div>
+  <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
 
   <div class="auth-page">
     <!-- LEFT: LUXURY BRAND PANEL -->
@@ -317,16 +317,16 @@
 
         <div class="brand-stats-row">
           <div class="brand-stat-box">
-            <span class="num">4.8K+</span>
-            <span class="lbl">Active Members</span>
+            <span class="num">Member</span>
+            <span class="lbl">Account</span>
           </div>
           <div class="brand-stat-box">
-            <span class="num">99.4%</span>
-            <span class="lbl">Goal Attainment</span>
+            <span class="num">Workout</span>
+            <span class="lbl">Plans</span>
           </div>
           <div class="brand-stat-box">
-            <span class="num">24 / 7</span>
-            <span class="lbl">Facility Access</span>
+            <span class="num">Progress</span>
+            <span class="lbl">Tracking</span>
           </div>
         </div>
 
@@ -368,10 +368,7 @@
           </div>
 
           <div class="auth-meta-row">
-            <label class="remember-box">
-              <input type="checkbox" id="rememberMe" checked />
-              <span>Remember me</span>
-            </label>
+            <span class="text-muted">Use a private device when possible.</span>
             <a href="#" id="forgotPasswordLink" class="forgot-link">Forgot password?</a>
           </div>
 
@@ -390,21 +387,16 @@
   </div>
 
   <!-- Forgot Password Modal -->
-  <div class="modal-overlay" id="forgotModal">
+  <div class="modal-overlay" id="forgotModal" role="dialog" aria-modal="true" aria-labelledby="forgotTitle">
     <div class="modal-box glass-card" style="max-width:440px;">
       <div class="modal-head">
-        <h3>Reset Your Password</h3>
-        <button class="modal-close" id="closeForgotModal"><i class="fa-solid fa-xmark"></i></button>
+        <h3 id="forgotTitle">Password recovery</h3>
+        <button class="modal-close" id="closeForgotModal" aria-label="Close password recovery"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <p class="text-muted" style="font-size:0.88rem;margin-bottom:20px;line-height:1.5;">Enter the email associated
-        with your account, and we'll send verification instructions to reset your credentials.</p>
-      <div class="form-group">
-        <label for="resetEmail">Email Address</label>
-        <input type="email" id="resetEmail" class="form-control" placeholder="name@example.com" />
-      </div>
+      <p class="text-muted" style="margin-bottom:20px;">Email-based password recovery is not configured for this demo. Contact the application administrator for help.</p>
+
       <div class="modal-actions" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;">
-        <button class="btn btn-outline btn-block" id="cancelForgot">Cancel</button>
-        <button class="btn btn-primary btn-block" id="sendResetLink">Send Link</button>
+        <button class="btn btn-outline btn-block" id="cancelForgot">Close</button>
       </div>
     </div>
   </div>

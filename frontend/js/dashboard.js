@@ -28,6 +28,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // Load initial telemetry
   loadOverview();
   loadProfile();
+  const preferredPlan = selectedPlan();
+  if (preferredPlan) {
+    showSection('membership');
+    document.querySelectorAll('.sidebar-link[data-target]').forEach(el => el.classList.toggle('active', el.dataset.target === 'membership'));
+    openCheckoutModal(preferredPlan);
+    history.replaceState(null, '', location.pathname + location.hash);
+  }
 });
 
 // ---------- Sidebar Navigation ----------
@@ -386,6 +393,14 @@ async function loadMembership() {
 
     // Render available plans catalog
     if (plansRes.plans && catalogEl) {
+      Object.entries(plansRes.plans).forEach(([name, plan]) => {
+        if (Object.hasOwn(PLAN_PRICES, name) && Number.isFinite(plan.monthlyPrice)) {
+          PLAN_PRICES[name] = plan.monthlyPrice;
+          const option = Array.from(document.getElementById('coPlan').options).find(o => o.value === name);
+          if (option) option.textContent = name + ' — ' + formatCurrency(plan.monthlyPrice) + ' / mo';
+        }
+      });
+      document.getElementById('coPlan').dispatchEvent(new Event('change'));
       catalogEl.innerHTML = Object.entries(plansRes.plans)
         .map(([name, plan]) => `
           <div class="plan-card glass-card ${name === 'Premium' ? 'featured' : ''}">
@@ -418,9 +433,7 @@ function initCheckout() {
     const plan = planSelect.value;
     const months = Number(durationSelect.value);
     const base = PLAN_PRICES[plan] || 999;
-    let total = base * months;
-    if (months === 6) total = Math.round(total * 0.9);
-    if (months === 12) total = Math.round(total * 0.8);
+    const total = base * months;
     totalAmountEl.textContent = formatCurrency(total);
   }
 
@@ -458,7 +471,7 @@ function initCheckout() {
         });
       }
 
-      showToast('Membership activated! Payment authorized successfully! 🎉', 'success');
+      showToast('Demo membership activated. Sandbox payment recorded.', 'success');
       modal.classList.remove('open');
       loadMembership();
       loadOverview();
@@ -466,7 +479,7 @@ function initCheckout() {
       showToast(err.message, 'error');
     } finally {
       btn.disabled = false;
-      btn.innerHTML = '<i class="fa-solid fa-lock"></i> Authorize & Activate Membership';
+      btn.innerHTML = '<i class="fa-solid fa-lock"></i> Confirm Demo Membership';
     }
   });
 }

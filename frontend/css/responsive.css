@@ -98,3 +98,24 @@
 
   .toolbar { flex-direction: column; align-items: stretch; }
 }
+
+/* Keep member/admin dashboard content readable at narrow widths. */
+.dash-grid-2 > *, .dash-grid-equal > *, .dash-grid-3 > *, .stats-grid > * { min-width: 0; }
+.table-wrap { max-width: 100%; overflow-x: auto; }
+.dash-actions { flex-wrap: wrap; }
+.modal-box { max-height: calc(100dvh - 40px); overflow-y: auto; }
+@media (max-width: 1024px) {
+  .dash-grid-equal, .dash-grid-3 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .dash-main { min-width: 0; }
+}
+@media (max-width: 768px) {
+  .dash-grid-equal, .dash-grid-3 { grid-template-columns: minmax(0,1fr); }
+  .dash-main { padding-inline: 16px; }
+  .dash-title h1 { font-size: 1.6rem; overflow-wrap: anywhere; }
+  .panel, .stat-card { min-width: 0; }
+}
+@media (max-width: 480px) {
+  .dashboard-layout, .dash-body { min-width: 0; }
+  .dash-main { padding-inline: 12px; }
+  .modal-box { width: calc(100% - 24px); }
+}
