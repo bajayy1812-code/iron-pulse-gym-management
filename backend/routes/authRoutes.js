@@ -11,7 +11,7 @@ router.post(
   [
     body('name').trim().isLength({ min: 2, max: 60 }).withMessage('Use 2 to 60 characters for your name'),
     body('age').optional().isInt({ min: 10, max: 100 }).withMessage('Enter a whole age from 10 to 100'),
-    body('email').isEmail().withMessage('Valid email is required'),
+    body('email').isString().trim().toLowerCase().isEmail().withMessage('Valid email is required'),
     body('password').isLength({ min: 6 }).withMessage('Password must be at least 6 characters'),
   ],
   validateRequest,
@@ -21,7 +21,7 @@ router.post(
 router.post(
   '/login',
   [
-    body('email').isEmail().withMessage('Valid email is required'),
+    body('email').isString().trim().toLowerCase().isEmail().withMessage('Valid email is required'),
     body('password').notEmpty().withMessage('Password is required'),
   ],
   validateRequest,

@@ -45,8 +45,12 @@ const loginUser = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
 
   const user = await User.findOne({ email }).select('+password');
-  if (!user || user.isActive === false || !(await user.matchPassword(password))) {
+  if (!user || !(await user.matchPassword(password))) {
     return res.status(401).json({ success: false, message: 'Invalid email or password' });
+  }
+
+  if (user.isActive === false) {
+    return res.status(403).json({ success: false, message: 'Your account is inactive. Ask a gym administrator to reactivate it before signing in.' });
   }
 
   const token = generateToken(user._id, user.sessionVersion);

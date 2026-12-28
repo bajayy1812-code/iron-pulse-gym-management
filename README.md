@@ -160,6 +160,6 @@ Use Node 20 or newer. From backend run npm ci and npm test. The regression suite
 
 Set JWT_SECRET privately. Rotate previously published keys and demo passwords separately. Key rotation signs out existing sessions. Set CLIENT_URL to the exact frontend origin for split hosting. Render's RENDER_EXTERNAL_URL is also allowed.
 
-To enable mail set SMTP_URL (private authenticated SMTP connection URL), MAIL_FROM (verified sender), CONTACT_EMAIL (studio inbox), and PUBLIC_URL (HTTPS frontend origin). Test delivery with an account you control. Without configuration the forms report unavailability. Check proxy and rate-limit settings before deployment.
+On Render Free set RESEND_API_KEY and MAIL_FROM (verified sender) in the environment. CONTACT_EMAIL sets the destination for inquiries. Reset links use PUBLIC_URL or the automatic RENDER_EXTERNAL_URL. SMTP_URL is optional for other hosts when no Resend key is set. GET /api/email-options reports configuration readiness only. Test delivery with an account you control. Without configuration the forms report unavailability. Check proxy and rate-limit settings before deployment.
 
 Verify contact details, hours, social addresses, membership terms and privacy language with the studio. Checkout is still a simulation that writes membership and payment records. Use a staging database to test it, and verify attendance, workout, diet and administration workflows there before deploying. No real payment processor is configured.

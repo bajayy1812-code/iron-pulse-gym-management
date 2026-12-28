@@ -289,6 +289,7 @@ async function loadMembers() {
           <td>${u.isActive ? '<span class="badge badge-active">Active</span>' : '<span class="badge badge-expired">Inactive</span>'}</td>
           <td>
             <div style="display:flex;gap:6px;">
+              ${u.isActive === false ? '<button class="btn btn-outline btn-sm" data-reactivate="' + escapeHtml(u._id) + '">Reactivate</button>' : ''}
               <button class="action-btn" onclick="openMemberModalById('${u._id}')" title="Edit Member"><i class="fa-solid fa-pen"></i></button>
               <button class="action-btn danger" onclick="deleteUser('${u._id}')" title="Delete Member"><i class="fa-solid fa-trash"></i></button>
             </div>
@@ -306,6 +307,23 @@ async function loadMembers() {
 }
 
 function initMemberFilters() {
+  document.addEventListener('click', async event => {
+    const button = event.target.closest('[data-reactivate]');
+    if (!button || button.disabled) return;
+    const email = button.closest('tr').cells[1].textContent;
+    if (!confirm('Restore sign-in access for ' + email + '?')) return;
+    button.disabled = true;
+    try {
+      await apiRequest('/users/' + encodeURIComponent(button.dataset.reactivate), {
+        method: 'PUT', body: JSON.stringify({ isActive: true }),
+      });
+      showToast('Account reactivated.', 'success');
+      loadMembers();
+    } catch (error) {
+      showToast(error.message, 'error');
+      button.disabled = false;
+    }
+  });
   const searchInput = document.getElementById('memberSearch');
   let debounceTimeout;
   searchInput?.addEventListener('input', () => {

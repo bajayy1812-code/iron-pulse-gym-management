@@ -122,6 +122,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('forgotPasswordLink').addEventListener('click', event => {
     event.preventDefault();
-    document.getElementById('forgotModal').showModal();
+    if (!token) {
+      field.value = emailInput.value.trim();
+      status.textContent = '';
+      apiRequest('/email-options').then(options => {
+        if (options.recovery === false) {
+          status.textContent = 'Password reset email is not configured. Contact the gym administrator for help.';
+          submit.disabled = true;
+        } else {
+          submit.disabled = false;
+        }
+      }).catch(() => { submit.disabled = false; });
+    }
+    dialog.showModal();
   });
 });
