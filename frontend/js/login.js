@@ -2,12 +2,16 @@
    IRON PULSE — Login Page Logic
    ========================================================= */
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  showPlanContext();
   // Redirect already-logged-in users straight to their dashboard.
   if (Auth.isLoggedIn()) {
-    const user = Auth.getUser();
-    window.location.href = user?.role === 'admin' ? 'admin.html' : 'dashboard.html';
-    return;
+    try {
+      const { user } = await apiRequest('/auth/me');
+      Auth.setSession(null, user);
+      window.location.href = user?.role === 'admin' ? 'admin.html' : planDestination('dashboard.html');
+      return;
+    } catch { Auth.clearSession(); }
   }
 
   const form = document.getElementById('loginForm');
@@ -49,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
       showToast('Login successful! Redirecting...', 'success');
 
       setTimeout(() => {
-        window.location.href = data.user.role === 'admin' ? 'admin.html' : 'dashboard.html';
+        window.location.href = data.user.role === 'admin' ? 'admin.html' : planDestination('dashboard.html');
       }, 600);
     } catch (err) {
       showToast(err.message, 'error');
@@ -58,33 +62,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // ---------- Forgot Password Modal (frontend UI only) ----------
-  const forgotModal = document.getElementById('forgotModal');
-  const forgotLink = document.getElementById('forgotPasswordLink');
-  const closeForgotModal = document.getElementById('closeForgotModal');
-  const cancelForgot = document.getElementById('cancelForgot');
-  const sendResetLink = document.getElementById('sendResetLink');
-
-  forgotLink?.addEventListener('click', (e) => {
-    e.preventDefault();
-    forgotModal.classList.add('open');
+  // Keyboard and focus management for the honest recovery notice.
+  const modal = document.getElementById('forgotModal');
+  const trigger = document.getElementById('forgotPasswordLink');
+  const close = document.getElementById('closeForgotModal');
+  const cancel = document.getElementById('cancelForgot');
+  function dismiss() { modal.classList.remove('open'); trigger.focus(); }
+  trigger?.addEventListener('click', event => {
+    event.preventDefault(); modal.classList.add('open'); close.focus();
   });
-
-  [closeForgotModal, cancelForgot].forEach((btn) =>
-    btn?.addEventListener('click', () => forgotModal.classList.remove('open'))
-  );
-
-  forgotModal?.addEventListener('click', (e) => {
-    if (e.target === forgotModal) forgotModal.classList.remove('open');
-  });
-
-  sendResetLink?.addEventListener('click', () => {
-    const email = document.getElementById('resetEmail').value;
-    if (!/^\S+@\S+\.\S+$/.test(email)) {
-      showToast('Please enter a valid email address', 'error');
-      return;
-    }
-    forgotModal.classList.remove('open');
-    showToast('If an account exists for that email, a reset link has been sent.', 'success');
+  [close, cancel].forEach(btn => btn?.addEventListener('click', dismiss));
+  modal?.addEventListener('click', event => { if (event.target === modal) dismiss(); });
+  document.addEventListener('keydown', event => {
+    if (!modal.classList.contains('open')) return;
+    if (event.key === 'Escape') { event.preventDefault(); dismiss(); }
+    if (event.key === 'Tab') { event.preventDefault(); (document.activeElement === close ? cancel : close).focus(); }
   });
 });

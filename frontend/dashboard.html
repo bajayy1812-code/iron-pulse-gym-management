@@ -495,6 +495,7 @@
       <h3 id="checkoutModalTitle">Enroll in Plan</h3>
       <button class="modal-close" id="closeCheckoutModal"><i class="fa-solid fa-xmark"></i></button>
     </div>
+    <p class="text-muted" style="margin-bottom:16px;">Demo checkout only. No real payment is collected.</p>
     <form id="checkoutForm">
       <div class="form-group">
         <label for="coPlan">Select Plan Tier</label>
@@ -510,8 +511,8 @@
         <select id="coDuration" class="form-control">
           <option value="1">1 Month</option>
           <option value="3" selected>3 Months</option>
-          <option value="6">6 Months (Save 10%)</option>
-          <option value="12">12 Months (Save 20%)</option>
+          <option value="6">6 Months</option>
+          <option value="12">12 Months</option>
         </select>
       </div>
       <div class="form-group">
@@ -524,12 +525,12 @@
       </div>
 
       <div style="background:var(--bg-elevated);padding:16px;border-radius:var(--radius-md);margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;">
-        <span class="text-secondary">Total Amount Payable:</span>
+        <span class="text-secondary">Sandbox total:</span>
         <span class="plan-price" style="font-size:1.8rem;margin:0;" id="coTotalAmount">₹8,997</span>
       </div>
 
       <button type="submit" class="btn btn-primary btn-block" id="coConfirmBtn">
-        <i class="fa-solid fa-lock"></i> Authorize & Activate Membership
+        <i class="fa-solid fa-lock"></i> Confirm Demo Membership
       </button>
     </form>
   </div>
